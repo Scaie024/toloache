@@ -110,12 +110,12 @@ export function Home() {
         <section style={{ display: isMobile ? 'flex' : 'grid', gridTemplateColumns: isMobile ? undefined : '300px 1fr', flexDirection: isMobile ? 'column' : undefined, gap: isMobile ? '1rem' : '2rem', padding: isMobile ? '1rem' : '2rem', background: '#e4e2dd', minHeight: isMobile ? 'auto' : 'calc(100vh - 400px)' }}>
           {!isMobile ? (
             <aside style={{ background: '#e4e2dd', border: '1px solid #000000', borderRadius: '36px', padding: '2.5rem 1.5rem', height: 'fit-content', position: 'sticky', top: 'calc(var(--header-h, 70px) + 2rem)' }}>
-              <h3 style={{ fontSize: '1.75rem', fontWeight: '900', margin: '0 0 2rem', color: '#000000', textAlign: 'center' }}>¿CÓMO FUNCIONA?</h3>
+              <h3 style={{ fontSize: '1.75rem', fontWeight: '900', margin: '0 0 2rem', color: '#000000', textAlign: 'center' }}>CÓMO FUNCIONA</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
                 {[
-                  { num: 1, title: 'Describe tu desafío operativo', desc: 'Cuellos de botella en ventas, soporte, inventario o procesos internos.' },
-                  { num: 2, title: 'Recibe diagnóstico y propuesta', desc: 'Análisis detallado con soluciones específicas en tiempo real.' },
-                  { num: 3, title: 'Implementación y resultados', desc: 'ROI medible, cronograma exacto y seguimiento profesional.' }
+                  { num: 1, title: 'Te pediremos tu nombre para identificarte', desc: 'Nos interesa saber quién eres para personalizar nuestro servicio a tu realidad empresarial.' },
+                  { num: 2, title: 'Manda un mensaje con tu duda', desc: 'Escribe cualquier pregunta que tengas de nosotros, de nuestro sitio o de alguno de nuestros productos. Responderemos en tiempo real.' },
+                  { num: 3, title: 'Conversa, aprende y decide', desc: 'Interactúa con nuestro asistente IA. Entiende cómo funcionan nuestras soluciones y descubre cuál es la mejor para ti.' }
                 ].map(({num, title, desc}) => (
                   <div key={num} style={{ display: 'flex', gap: '1rem' }}>
                     <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: '#000000', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '1.5rem', flexShrink: 0 }}>{num}</div>
@@ -147,12 +147,12 @@ export function Home() {
         {isMobile && instructionsOpen && (
           <section style={{ background: '#e4e2dd', padding: '1.5rem', borderTop: '1px solid #000000' }}>
             <aside style={{ background: '#e4e2dd', border: '1px solid #000000', borderRadius: '36px', padding: '2rem 1.5rem' }}>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '900', margin: '0 0 1.5rem', color: '#000000', textAlign: 'center' }}>¿CÓMO FUNCIONA?</h3>
+              <h3 style={{ fontSize: '1.5rem', fontWeight: '900', margin: '0 0 1.5rem', color: '#000000', textAlign: 'center' }}>CÓMO FUNCIONA</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                 {[
-                  { num: 1, title: 'Describe tu desafío operativo', desc: 'Cuellos de botella en ventas, soporte, inventario o procesos internos.' },
-                  { num: 2, title: 'Recibe diagnóstico y propuesta', desc: 'Análisis detallado con soluciones específicas en tiempo real.' },
-                  { num: 3, title: 'Implementación y resultados', desc: 'ROI medible, cronograma exacto y seguimiento profesional.' }
+                  { num: 1, title: 'Te pediremos tu nombre para identificarte', desc: 'Nos interesa saber quién eres para personalizar nuestro servicio a tu realidad empresarial.' },
+                  { num: 2, title: 'Manda un mensaje con tu duda', desc: 'Escribe cualquier pregunta que tengas de nosotros, de nuestro sitio o de alguno de nuestros productos. Responderemos en tiempo real.' },
+                  { num: 3, title: 'Conversa, aprende y decide', desc: 'Interactúa con nuestro asistente IA. Entiende cómo funcionan nuestras soluciones y descubre cuál es la mejor para ti.' }
                 ].map(({num, title, desc}) => (
                   <div key={num} style={{ display: 'flex', gap: '1rem' }}>
                     <div style={{ width: '45px', height: '45px', borderRadius: '50%', background: '#000000', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '1.2rem', flexShrink: 0 }}>{num}</div>
@@ -169,41 +169,44 @@ export function Home() {
 
         {/* SECCIÓN: SOBRE scAIe + 3 TARJETAS */}
         <section style={{ background: '#e4e2dd', padding: isMobile ? '3rem 1rem' : '10rem 2rem', textAlign: 'center' }}>
-          <h2 style={{ fontSize: isMobile ? '2rem' : '3rem', fontWeight: '900', marginBottom: '1.5rem', color: '#000000' }}>Sobre scAIe</h2>
-          <p style={{ maxWidth: '900px', margin: '0 auto 1.5rem', fontSize: isMobile ? '0.95rem' : '1.1rem', lineHeight: '1.7', color: '#000000' }}>
-            Transformamos tecnología open-source en soluciones empresariales robustas, eliminando complejidad técnica para generar valor operacional inmediato.
+          <h2 style={{ fontSize: isMobile ? '2rem' : '3rem', fontWeight: '900', marginBottom: '0.5rem', color: '#000000', fontFamily: "'Archivo Black', 'Archivo', sans-serif" }}>SOBRE scAIe</h2>
+          <p style={{ maxWidth: '900px', margin: '0 auto 2rem', fontSize: isMobile ? '0.9rem' : '1rem', lineHeight: '1.6', color: '#000000' }}>
+            Desarrollamos la metodología <strong>OPT</strong> (Optimización, Procesos, Transformación), que convierte operaciones manuales complejas en sistemas automatizados escalables usando tecnología open-source especializada.
           </p>
-          <p style={{ maxWidth: '900px', margin: '0 auto 2rem', fontSize: isMobile ? '0.9rem' : '1rem', lineHeight: '1.7', color: '#000000' }}>
-            Empresas medianas que enfrentaban pérdidas por ineficiencia operativa ahora cuentan con procesos automatizados, IA especializada y dashboards de control real que optimizan productividad y reducen costos.
+          <p style={{ maxWidth: '900px', margin: '0 auto 1.5rem', fontSize: isMobile ? '0.95rem' : '1.1rem', lineHeight: '1.7', color: '#000000' }}>
+            Transformamos tecnología open-source en soluciones empresariales robustas, eliminando complejidad técnica para generar valor operacional inmediato. Empresas medianas que enfrentaban pérdidas por ineficiencia operativa ahora cuentan con procesos automatizados, IA especializada y dashboards de control real que optimizan productividad y reducen costos.
           </p>
           <p style={{ maxWidth: '900px', margin: '0 auto 3rem', fontSize: isMobile ? '0.95rem' : '1.1rem', fontWeight: '900', color: '#000000' }}>
             -40% tiempos muertos · +30% productividad operacional · ROI promedio 280% en 12 meses
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: '2rem', maxWidth: '1400px', margin: '0 auto' }}>
-            <div style={{ background: '#e4e2dd', border: '2px solid #000000', borderRadius: '44px', padding: '2.5rem 2rem', height: '360px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left' }}>
+            <div style={{ background: '#ffffff', border: '2px solid #000000', borderRadius: '44px', padding: '2.5rem 2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left' }}>
               <div>
-                <h3 style={{ fontSize: '1.4rem', fontWeight: '900', margin: '0 0 1rem', color: '#000000' }}>Escalados(2)</h3>
-                <p style={{ fontSize: '0.95rem', margin: '0 0 0.75rem', color: '#000000', lineHeight: '1.5' }}>Rediseño integral de procesos críticos en 12 meses</p>
-                <p style={{ fontSize: '0.9rem', margin: '0 0 1rem', color: '#333333', lineHeight: '1.4' }}>Transformación de operaciones manuales a sistemas automáticos con métricas en tiempo real</p>
+                <h3 style={{ fontSize: '1.4rem', fontWeight: '900', margin: '0 0 1rem', color: '#000000', fontFamily: "'Archivo Black', 'Archivo', sans-serif" }}>Escalados(2)</h3>
+                <p style={{ fontSize: '0.95rem', margin: '0 0 0.75rem', color: '#000000', lineHeight: '1.5', fontWeight: '700' }}>Rediseño integral de procesos críticos en 12 meses</p>
+                <p style={{ fontSize: '0.9rem', margin: '0 0 1rem', color: '#333333', lineHeight: '1.4' }}>Identificamos ineficiencias, automatizamos workflows y escalamos operaciones con tecnología open-source robusta. Procesos complejos se vuelven simples, medibles y rentables.</p>
+                <p style={{ fontSize: '0.85rem', fontWeight: '700', margin: '0 0 0.5rem', color: '#666666' }}>IDEAL PARA: Empresas medianas con operaciones confusas</p>
                 <p style={{ fontSize: '0.95rem', fontWeight: '900', margin: 0, color: '#000000' }}>-40% retrabajos · +30% eficiencia · ROI &gt;250%</p>
               </div>
               <a href={`https://wa.me/525625041732?text=${encodeURIComponent('Requiero información sobre Escalados(2) para optimizar mi proceso de ___')}`} target="_blank" rel="noopener noreferrer" style={{ padding: '0.9rem 1.5rem', background: '#000000', color: '#e4e2dd', border: 'none', borderRadius: '20px', fontWeight: '900', fontSize: '0.9rem', cursor: 'pointer', textDecoration: 'none', textAlign: 'center', transition: 'all 0.3s ease', ':hover': { background: '#25D366', color: '#000000' } }} onMouseEnter={(e) => { e.target.style.background = '#25D366'; e.target.style.color = '#000000'; }} onMouseLeave={(e) => { e.target.style.background = '#000000'; e.target.style.color = '#e4e2dd'; }}>Solicitar información sobre Escalados(2)</a>
             </div>
-            <div style={{ background: '#e4e2dd', border: '2px solid #000000', borderRadius: '44px', padding: '2.5rem 2rem', height: '360px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left' }}>
+            <div style={{ background: '#ffffff', border: '2px solid #000000', borderRadius: '44px', padding: '2.5rem 2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left' }}>
               <div>
-                <h3 style={{ fontSize: '1.4rem', fontWeight: '900', margin: '0 0 1rem', color: '#000000' }}>Agente+</h3>
-                <p style={{ fontSize: '0.95rem', margin: '0 0 0.75rem', color: '#000000', lineHeight: '1.5' }}>Asistencia inteligente disponible 24/7 en infraestructura local</p>
-                <p style={{ fontSize: '0.9rem', margin: '0 0 1rem', color: '#333333', lineHeight: '1.4' }}>IA especializada que gestiona interacciones con clientes sin costo de suscripción mensual</p>
+                <h3 style={{ fontSize: '1.4rem', fontWeight: '900', margin: '0 0 1rem', color: '#000000', fontFamily: "'Archivo Black', 'Archivo', sans-serif" }}>Agente+</h3>
+                <p style={{ fontSize: '0.95rem', margin: '0 0 0.75rem', color: '#000000', lineHeight: '1.5', fontWeight: '700' }}>Asistencia inteligente disponible 24/7 en infraestructura local</p>
+                <p style={{ fontSize: '0.9rem', margin: '0 0 1rem', color: '#333333', lineHeight: '1.4' }}>Responde consultas operativas, procesa información y libera a tu equipo de tareas repetitivas. IA que trabaja como un empleado más, sin costos de suscripción recurrentes.</p>
+                <p style={{ fontSize: '0.85rem', fontWeight: '700', margin: '0 0 0.5rem', color: '#666666' }}>IDEAL PARA: Mejorar atención y automatizar consultas</p>
                 <p style={{ fontSize: '0.95rem', fontWeight: '900', margin: 0, color: '#000000' }}>+29% conversión · -62% tiempo administrativo</p>
               </div>
               <a href={`https://wa.me/525625041732?text=${encodeURIComponent('Necesito conocer cómo Agente+ puede reducir nuestra carga de atención al cliente')}`} target="_blank" rel="noopener noreferrer" style={{ padding: '0.9rem 1.5rem', background: '#000000', color: '#e4e2dd', border: 'none', borderRadius: '20px', fontWeight: '900', fontSize: '0.9rem', cursor: 'pointer', textDecoration: 'none', textAlign: 'center', transition: 'all 0.3s ease' }} onMouseEnter={(e) => { e.target.style.background = '#25D366'; e.target.style.color = '#000000'; }} onMouseLeave={(e) => { e.target.style.background = '#000000'; e.target.style.color = '#e4e2dd'; }}>Solicitar información sobre Agente+</a>
             </div>
-            <div style={{ background: '#e4e2dd', border: '2px solid #000000', borderRadius: '44px', padding: '2.5rem 2rem', height: '360px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left' }}>
+            <div style={{ background: '#ffffff', border: '2px solid #000000', borderRadius: '44px', padding: '2.5rem 2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left' }}>
               <div>
-                <h3 style={{ fontSize: '1.4rem', fontWeight: '900', margin: '0 0 1rem', color: '#000000' }}>Workshop</h3>
-                <p style={{ fontSize: '0.95rem', margin: '0 0 0.75rem', color: '#000000', lineHeight: '1.5' }}>Capacitación práctica de 2-4 horas + herramientas permanentes</p>
-                <p style={{ fontSize: '0.9rem', margin: '0 0 1rem', color: '#333333', lineHeight: '1.4' }}>Tu equipo adquiere habilidades aplicables inmediatamente para aumentar productividad</p>
+                <h3 style={{ fontSize: '1.4rem', fontWeight: '900', margin: '0 0 1rem', color: '#000000', fontFamily: "'Archivo Black', 'Archivo', sans-serif" }}>Workshop</h3>
+                <p style={{ fontSize: '0.95rem', margin: '0 0 0.75rem', color: '#000000', lineHeight: '1.5', fontWeight: '700' }}>Capacitación práctica de 2-4 horas + herramientas permanentes</p>
+                <p style={{ fontSize: '0.9rem', margin: '0 0 1rem', color: '#333333', lineHeight: '1.4' }}>Tu equipo aprende a usar tecnología open-source especializada y gana autonomía operativa inmediata. Metodología OPT aplicada por el personal, resultados desde el primer día.</p>
+                <p style={{ fontSize: '0.85rem', fontWeight: '700', margin: '0 0 0.5rem', color: '#666666' }}>IDEAL PARA: Empoderar tu equipo técnico</p>
                 <p style={{ fontSize: '0.95rem', fontWeight: '900', margin: 0, color: '#000000' }}>+25% eficiencia inmediata</p>
               </div>
               <a href={`https://wa.me/525625041732?text=${encodeURIComponent('Quiero agendar un Workshop de capacitación para mi equipo de ___')}`} target="_blank" rel="noopener noreferrer" style={{ padding: '0.9rem 1.5rem', background: '#000000', color: '#e4e2dd', border: 'none', borderRadius: '20px', fontWeight: '900', fontSize: '0.9rem', cursor: 'pointer', textDecoration: 'none', textAlign: 'center', transition: 'all 0.3s ease' }} onMouseEnter={(e) => { e.target.style.background = '#25D366'; e.target.style.color = '#000000'; }} onMouseLeave={(e) => { e.target.style.background = '#000000'; e.target.style.color = '#e4e2dd'; }}>Agendar Workshop</a>
