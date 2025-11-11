@@ -16,11 +16,110 @@ class ChatwootAPI {
       this.baseURL = `${window.location.protocol}//${window.location.host}/api`;
     }
     
+    // Mapa de AbortControllers para cancelar requests previos
+    this.abortControllers = new Map();
+    
     // console.debug('Chatwoot API initialized:', { 
     //   baseURL: this.baseURL,
     //   hostname: hasWindow ? window.location.hostname : 'no-window',
     //   isDevelopment
     // });
+  }
+
+  /**
+   * Cancelar requests previos y crear nuevo controller
+   * @param {string} key - Identificador único para el request (ej: "getMessages-123")
+   * @returns {AbortController} Nuevo controller para este request
+   */
+  _getAbortController(key) {
+    // Cancelar request previo si existe
+    if (this.abortControllers.has(key)) {
+      const prevController = this.abortControllers.get(key);
+      console.log(`[ABORT] Cancelling previous request for: ${key}`);
+      prevController.abort();
+    }
+
+    // Crear nuevo controller
+    const controller = new AbortController();
+    this.abortControllers.set(key, controller);
+    return controller;
+  }
+
+  /**
+   * Hacer fetch con timeout automático y retry logic
+   * @param {string} url - URL del request
+   * @param {object} options - Opciones de fetch
+   * @param {number} timeout - Timeout en ms (default: 10000ms)
+   * @param {number} maxRetries - Número máximo de reintentos (default: 3)
+   * @returns {Promise<Response>}
+   */
+  async _fetchWithTimeout(url, options = {}, timeout = 10000, maxRetries = 3) {
+    let lastError;
+
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      try {
+        const controller = options.signal ? undefined : new AbortController();
+        const timeoutId = setTimeout(
+          () => {
+            if (controller) {
+              // eslint-disable-next-line no-console
+              console.warn(`[TIMEOUT] Attempt ${attempt}/${maxRetries}: Request to ${url} exceeded ${timeout}ms`);
+              controller.abort();
+            }
+          },
+          timeout
+        );
+
+        const response = await fetch(url, {
+          ...options,
+          signal: options.signal || (controller?.signal),
+        });
+        
+        clearTimeout(timeoutId);
+
+        // Si la respuesta es OK, devolver
+        if (response.ok || response.status === 404) {
+          return response;
+        }
+
+        // Si es error de servidor (5xx), reintentar
+        if (response.status >= 500 && attempt < maxRetries) {
+          lastError = new Error(`Server error ${response.status}, retrying...`);
+          // Exponential backoff: 1s, 2s, 4s
+          const delayMs = Math.pow(2, attempt - 1) * 1000;
+          // eslint-disable-next-line no-console
+          console.warn(`[RETRY] Attempt ${attempt}/${maxRetries} failed with status ${response.status}. Retrying in ${delayMs}ms...`);
+          await new Promise(resolve => setTimeout(resolve, delayMs));
+          continue;
+        }
+
+        return response;
+      } catch (error) {
+        lastError = error;
+
+        // Si fue abortado (timeout), reintentar
+        if (error.name === 'AbortError' && attempt < maxRetries) {
+          // eslint-disable-next-line no-console
+          console.warn(`[RETRY] Attempt ${attempt}/${maxRetries} timeout. Retrying...`);
+          const delayMs = Math.pow(2, attempt - 1) * 1000;
+          await new Promise(resolve => setTimeout(resolve, delayMs));
+          continue;
+        }
+
+        // Otros errores de red, reintentar
+        if (attempt < maxRetries && !error.message.includes('syntax')) {
+          // eslint-disable-next-line no-console
+          console.warn(`[RETRY] Attempt ${attempt}/${maxRetries} failed: ${error.message}. Retrying...`);
+          const delayMs = Math.pow(2, attempt - 1) * 1000;
+          await new Promise(resolve => setTimeout(resolve, delayMs));
+          continue;
+        }
+
+        throw error;
+      }
+    }
+
+    throw lastError || new Error('Max retries exceeded');
   }
 
   /**
@@ -89,15 +188,19 @@ class ChatwootAPI {
     try {
       // Primero crear la conversación
       const conversationUrl = `${this.baseURL}/chatwoot/conversations`;
-      const conversationResponse = await fetch(conversationUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
+      const conversationResponse = await this._fetchWithTimeout(
+        conversationUrl,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            contact_id: contactId,
+          }),
         },
-        body: JSON.stringify({
-          contact_id: contactId,
-        }),
-      });
+        10000
+      );
 
       if (!conversationResponse.ok) {
         const errorText = await conversationResponse.text();
@@ -113,16 +216,20 @@ class ChatwootAPI {
 
       // Enviar mensaje usando endpoint correcto
       const messageUrl = `${this.baseURL}/chatwoot/messages`;
-      const messageResponse = await fetch(messageUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
+      const messageResponse = await this._fetchWithTimeout(
+        messageUrl,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            conversation_id: conversationId,
+            content: message,
+          }),
         },
-        body: JSON.stringify({
-          conversation_id: conversationId,
-          content: message,
-        }),
-      });
+        10000
+      );
 
       if (!messageResponse.ok) {
         const errorText = await messageResponse.text();
@@ -137,6 +244,12 @@ class ChatwootAPI {
         data: messageData.data,
       };
     } catch (error) {
+      if (error.name === 'AbortError') {
+        return {
+          success: false,
+          error: 'Request timeout',
+        };
+      }
   // console.error('Error creating conversation:', error);
       return {
         success: false,
@@ -154,16 +267,20 @@ class ChatwootAPI {
   async sendMessage(conversationId, message) {
     try {
       const url = `${this.baseURL}/chatwoot/messages`;
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
+      const response = await this._fetchWithTimeout(
+        url,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            conversation_id: conversationId,
+            content: message,
+          }),
         },
-        body: JSON.stringify({
-          conversation_id: conversationId,
-          content: message,
-        }),
-      });
+        10000 // 10 segundo timeout
+      );
 
       if (!response.ok) {
         const errorText = await response.text();
@@ -177,6 +294,12 @@ class ChatwootAPI {
         data: data.data,
       };
     } catch (error) {
+      if (error.name === 'AbortError') {
+        return {
+          success: false,
+          error: 'Request timeout',
+        };
+      }
   // console.error('Error sending message:', error);
       return {
         success: false,
@@ -229,12 +352,20 @@ class ChatwootAPI {
       const url = `${this.baseURL}/chatwoot/conversations/${conversationId}/messages`;
   // console.debug('Fetching messages from:', url);
 
-      const response = await fetch(url, {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
+      // Crear/obtener controller para cancelar requests previos
+      const controller = this._getAbortController(`getMessages-${conversationId}`);
+
+      const response = await this._fetchWithTimeout(
+        url,
+        {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          signal: controller.signal,
         },
-      });
+        10000 // 10 segundo timeout
+      );
 
       if (!response.ok) {
         const errorText = await response.text();
@@ -251,6 +382,15 @@ class ChatwootAPI {
         data: data.data,
       };
     } catch (error) {
+      // Ignorar errores de abort (cuando se cancela el request)
+      if (error.name === 'AbortError') {
+  // console.warn('getMessages request was cancelled');
+        return {
+          success: false,
+          error: 'Request cancelled',
+          messages: [],
+        };
+      }
   // console.error('Error getting messages:', error);
       return {
         success: false,

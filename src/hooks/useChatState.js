@@ -7,8 +7,10 @@ export function useChatState(contactId) {
   const [conversationId, setConversationId] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [isSending, setIsSending] = useState(false);
   const pollRef = useRef(null);
   const prevMessageIdsRef = useRef([]);
+  const sendingRef = useRef(false);
 
   // Cargar mensajes desde Chatwoot
   const loadMessagesFromChatwoot = useCallback(
@@ -76,12 +78,14 @@ export function useChatState(contactId) {
     [contactId]
   );
 
-  // Polling de mensajes cuando hay conversación activa
+  // Polling de mensajes cuando hay conversación activa (PAUSADO durante sendMessage)
   useEffect(() => {
-    console.log('[POLLING_INIT] conversationId changed:', conversationId);
+    // eslint-disable-next-line no-console
+    console.log('[POLLING_INIT] conversationId changed:', conversationId, 'isSending:', isSending);
     
-    if (!conversationId) {
-      console.log('[POLLING_INIT] No conversationId, clearing polling');
+    if (!conversationId || isSending) {
+      // eslint-disable-next-line no-console
+      console.log('[POLLING_INIT] Pausing polling - isSending:', isSending);
       if (pollRef.current) {
         clearInterval(pollRef.current);
         pollRef.current = null;
@@ -89,11 +93,13 @@ export function useChatState(contactId) {
       return undefined;
     }
 
+    // eslint-disable-next-line no-console
     console.log('[POLLING_INIT] Starting polling for:', conversationId);
 
     const poll = async () => {
       try {
         const result = await chatbotAPI.getMessages(conversationId);
+        // eslint-disable-next-line no-console
         console.log('[POLLING] Response:', {
           success: result.success,
           count: result.messages?.length || 0,
@@ -113,6 +119,7 @@ export function useChatState(contactId) {
               chatwootId: msg.id,
             }));
 
+          // eslint-disable-next-line no-console
           console.log('[POLLING] After filter:', {
             filtered: chatwootMessages.length,
             ids: chatwootMessages.map(m => m.chatwootId)
@@ -123,6 +130,7 @@ export function useChatState(contactId) {
           const prevIds = prevMessageIdsRef.current;
           const hasChange = JSON.stringify(prevIds) !== JSON.stringify(newChatwootIds);
 
+          // eslint-disable-next-line no-console
           console.log('[POLLING] Comparison:', {
             prevIds,
             newIds: newChatwootIds,
@@ -130,37 +138,51 @@ export function useChatState(contactId) {
           });
 
           if (hasChange) {
+            // eslint-disable-next-line no-console
             console.log('[POLLING] ✅ Change detected! Updating messages...');
             prevMessageIdsRef.current = newChatwootIds;
             setMessages(chatwootMessages);
             saveMessagesToStorage(chatwootMessages, conversationId);
           } else {
+            // eslint-disable-next-line no-console
             console.log('[POLLING] ⏳ No changes detected');
           }
         }
       } catch (e) {
+        // eslint-disable-next-line no-console
         console.error('[POLLING] Error:', e?.message || e);
       }
     };
 
     // Primer fetch inmediato y luego cada 2s (esperar continuamente a Chatwoot)
+    // eslint-disable-next-line no-console
     console.log('[POLLING] First poll - immediate');
     poll();
     pollRef.current = setInterval(poll, 2000);
 
     return () => {
+      // eslint-disable-next-line no-console
       console.log('[POLLING] Cleanup - clearing interval');
       if (pollRef.current) clearInterval(pollRef.current);
       pollRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [conversationId]);
+  }, [conversationId, isSending]);
 
   // Enviar mensaje del usuario
   const sendMessage = useCallback(
     async (messageText) => {
       if (!messageText.trim()) return;
 
+      // Prevenir envíos duplicados mientras uno está en progreso
+      if (sendingRef.current) {
+        // eslint-disable-next-line no-console
+        console.log('[SEND] Already sending, ignoring duplicate send...');
+        return;
+      }
+
+      sendingRef.current = true;
+      setIsSending(true);
       setLoading(true);
       setError(null);
 
@@ -182,6 +204,7 @@ export function useChatState(contactId) {
 
         if (!conversationId) {
           // Primera vez, crear conversación
+          // eslint-disable-next-line no-console
           console.log('[SEND] Creating new conversation...');
           const createResult = await chatbotAPI.createConversationAndMessage(
             contactId,
@@ -190,22 +213,28 @@ export function useChatState(contactId) {
 
           if (createResult.success) {
             newConversationId = createResult.conversationId;
+            // eslint-disable-next-line no-console
             console.log('[SEND] ✓ Conversation created:', newConversationId);
+            // eslint-disable-next-line no-console
             console.log('[SEND] Calling setConversationId...');
             setConversationId(newConversationId);
+            // eslint-disable-next-line no-console
             console.log('[SEND] After setConversationId - local var is:', newConversationId);
 
             // Esperar más tiempo a que Chatwoot procese la conversación y la respuesta
             await new Promise((resolve) => setTimeout(resolve, 1500)); // Esperar 1.5s
+            // eslint-disable-next-line no-console
             console.log('[SEND] Loading messages from Chatwoot after delay...');
             const chatwootMessages = await loadMessagesFromChatwoot(newConversationId);
             
             if (chatwootMessages && chatwootMessages.length > 0) {
+              // eslint-disable-next-line no-console
               console.log('[SEND] ✓ Got', chatwootMessages.length, 'messages from Chatwoot, calling setMessages');
               setMessages(chatwootMessages);
               saveMessagesToStorage(chatwootMessages, newConversationId);
               prevMessageIdsRef.current = chatwootMessages.map(m => m.chatwootId);
             } else {
+              // eslint-disable-next-line no-console
               console.log('[SEND] No Chatwoot messages yet, syncing user message');
               // Si no hay mensajes aún, al menos marcar el nuestro como sincronizado
               const syncedMessage = {
@@ -222,6 +251,7 @@ export function useChatState(contactId) {
             }
           } else {
             setError('Error sincronizando con Chatwoot');
+            // eslint-disable-next-line no-console
             console.error('Chatwoot create error:', createResult.error);
           }
         } else {
@@ -256,14 +286,18 @@ export function useChatState(contactId) {
             }
           } else {
             setError('Error enviando mensaje');
+            // eslint-disable-next-line no-console
             console.error('Chatwoot send error:', sendResult.error);
           }
         }
       } catch (err) {
+        // eslint-disable-next-line no-console
         console.error('Error sending message:', err);
         setError('Error de red, intenta nuevamente');
       } finally {
         setLoading(false);
+        setIsSending(false);
+        sendingRef.current = false;
       }
     },
     [messages, conversationId, contactId, saveMessagesToStorage, loadMessagesFromChatwoot]
