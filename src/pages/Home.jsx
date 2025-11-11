@@ -17,20 +17,29 @@ export function Home() {
   // Cargar contacto existente al montar
   useEffect(() => {
     gate.loadExistingContact();
+    // Si no hay contacto, desactivar gate y permitir navegación
+    if (!gate.contactId) {
+      gate.setIsOpen(false);
+    }
   }, []);
 
   // Cargar mensajes cuando se activa el chat
   useEffect(() => {
-    if (gate.contactId && !chat.conversationId) {
+    if (gate.contactId) {
       chat.loadMessagesFromStorage();
-      // Mostrar mensaje de bienvenida
-      if (chat.messages.length === 0) {
+      
+      // Si hay una conversación guardada, cargar los mensajes actuales de Chatwoot
+      if (chat.conversationId) {
+        chat.loadMessagesFromChatwoot(chat.conversationId);
+      }
+      // Si no hay mensajes aún, mostrar mensaje de bienvenida
+      else if (chat.messages.length === 0) {
         setTimeout(() => {
           chat.addBotMessage(TEXTS.home.welcome(gate.name));
         }, 500);
       }
     }
-  }, [gate.contactId]);
+  }, [gate.contactId, chat.conversationId]);
 
   const handleChipClick = (action) => {
     const response = generateChatbotResponse(action);
@@ -38,6 +47,11 @@ export function Home() {
   };
 
   const handleSendMessage = (messageText) => {
+    // Si no tiene nombre, pedir que lo ingrese primero
+    if (!gate.contactId) {
+      gate.setIsOpen(true);
+      return;
+    }
     chat.sendMessage(messageText);
   };
 
@@ -56,7 +70,6 @@ export function Home() {
     <>
       <Header
         onLogoClick={handleLogoClick}
-        onNavClick={handleNavClick}
         onLegalesClick={() => setLegalesOpen(true)}
       />
 
@@ -73,22 +86,22 @@ export function Home() {
         onActivate={gate.activateChat}
       />
 
-      {!gate.isOpen && gate.contactId && (
-        <>
-          <ChatContainer
-            title={TEXTS.home.title}
-            subtitle={TEXTS.home.subtitle}
-            messages={chat.messages}
-            conversationId={chat.conversationId}
-            loading={chat.loading}
-            onSendMessage={handleSendMessage}
-            onChipClick={handleChipClick}
-            userName={gate.name}
-          />
+      <>
+        <div style={{width:'100%', maxWidth:'1400px', margin:'0 auto', padding:'0 1rem'}}>
+        <ChatContainer
+          title={TEXTS.home.title}
+          subtitle={TEXTS.home.subtitle}
+          messages={chat.messages}
+          conversationId={chat.conversationId}
+          loading={chat.loading}
+          onSendMessage={handleSendMessage}
+          onChipClick={handleChipClick}
+          userName={gate.name}
+        />
+        </div>
 
-          <Footer />
-        </>
-      )}
+        <Footer />
+      </>
 
       <LegalesModal isOpen={legalesOpen} onClose={() => setLegalesOpen(false)} />
     </>

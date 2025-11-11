@@ -1,42 +1,70 @@
 import React, { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { TEXTS } from '../utils/constants.js';
+import '../styles/Header.css';
 
-export function Header({ onLogoClick, onNavClick, onLegalesClick }) {
+export default function Header({ onLegalesClick, onLogoClick }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const toggleMobileMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
-  };
-
-  const handleNavClick = (link) => {
-    onNavClick(link);
-    setMobileMenuOpen(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const navMap = {
+    'Inicio': '/',
+    'Escalados(2)': '/escalados',
+    'Agente+': '/agente-plus',
+    'Workshop': '/workshop',
+    'Casos de Uso': '/casos-uso',
   };
 
   return (
     <header className="header">
-      <div className="header-logo" onClick={onLogoClick}>
-        {TEXTS.header.logo}
-      </div>
+      <div className="header-container">
+        <div className="logo">
+          <h1 className="logo-text">
+            <Link
+              to="/"
+              className="logo-link"
+              onClick={(e) => {
+                if (onLogoClick) onLogoClick();
+              }}
+            >
+              scAIe
+            </Link>
+          </h1>
+        </div>
 
-      <nav className={`header-nav ${mobileMenuOpen ? 'mobile-active' : ''}`}>
-        {TEXTS.header.nav.map((item) => (
-          <li key={item}>
-            <a href="#" onClick={(e) => {
-              e.preventDefault();
-              handleNavClick(item);
-            }}>
-              {item}
-            </a>
-          </li>
-        ))}
-      </nav>
+        <nav className={`nav ${mobileMenuOpen ? 'nav-open' : ''}`} role="navigation" aria-label="Principal">
+          <ul className="nav-list">
+            {TEXTS.header.nav.map((label, i) => {
+              const to = navMap[label] || '#';
+              const isActive = location.pathname === to;
+              return (
+                <li key={i} className="nav-item">
+                  <Link
+                    to={to}
+                    className={`nav-link ${isActive ? 'active' : ''}`}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
-      <div className="header-right">
-        <button className="legales-btn" onClick={onLegalesClick}>
+        <button
+          className="legales-button"
+          onClick={onLegalesClick}
+          title="Abrir políticas y legales"
+        >
           {TEXTS.header.legales}
         </button>
-        <button className="hamburger" onClick={toggleMobileMenu} aria-label="Menú">
+
+        <button
+          className={`mobile-menu-button ${mobileMenuOpen ? 'active' : ''}`}
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle menu"
+        >
           <span></span>
           <span></span>
           <span></span>
@@ -45,5 +73,3 @@ export function Header({ onLogoClick, onNavClick, onLegalesClick }) {
     </header>
   );
 }
-
-export default Header;

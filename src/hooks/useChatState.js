@@ -8,6 +8,35 @@ export function useChatState(contactId) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  // Cargar mensajes desde Chatwoot
+  const loadMessagesFromChatwoot = useCallback(
+    async (convId) => {
+      if (!convId) return null;
+
+      try {
+        const result = await chatbotAPI.getMessages(convId);
+        if (result.success && result.messages && result.messages.length > 0) {
+          // Convertir mensajes de Chatwoot al formato local
+          const chatwootMessages = result.messages.map((msg) => ({
+            id: msg.id || generateUUID(),
+            content: msg.content,
+            sender: msg.message_type === 0 ? 'user' : 'bot', // 0 = incoming (user), 1 = outgoing (bot)
+            timestamp: new Date(msg.created_at * 1000),
+            synced: true,
+            chatwootId: msg.id,
+          }));
+
+          console.log('Loaded messages from Chatwoot:', chatwootMessages);
+          return chatwootMessages;
+        }
+      } catch (err) {
+        console.error('Error loading messages from Chatwoot:', err);
+      }
+      return null;
+    },
+    []
+  );
+
   // Cargar mensajes del localStorage al iniciar
   const loadMessagesFromStorage = useCallback(() => {
     const stored = localStorage.getItem(`chat_${contactId}`);
@@ -76,18 +105,26 @@ export function useChatState(contactId) {
             newConversationId = createResult.conversationId;
             setConversationId(newConversationId);
 
-            const syncedMessage = {
-              ...userMessage,
-              synced: true,
-              chatwootId: createResult.messageId,
-            };
-
-            const syncedMessages = updatedMessages.map((m) =>
-              m.id === userMessage.id ? syncedMessage : m
-            );
-
-            setMessages(syncedMessages);
-            saveMessagesToStorage(syncedMessages, newConversationId);
+            // Cargar mensajes reales de Chatwoot después de crear la conversación
+            await new Promise((resolve) => setTimeout(resolve, 500)); // Esperar a que Chatwoot procese
+            const chatwootMessages = await loadMessagesFromChatwoot(newConversationId);
+            
+            if (chatwootMessages && chatwootMessages.length > 0) {
+              setMessages(chatwootMessages);
+              saveMessagesToStorage(chatwootMessages, newConversationId);
+            } else {
+              // Si no hay mensajes aún, al menos marcar el nuestro como sincronizado
+              const syncedMessage = {
+                ...userMessage,
+                synced: true,
+                chatwootId: createResult.messageId,
+              };
+              const syncedMessages = updatedMessages.map((m) =>
+                m.id === userMessage.id ? syncedMessage : m
+              );
+              setMessages(syncedMessages);
+              saveMessagesToStorage(syncedMessages, newConversationId);
+            }
           } else {
             setError('Error sincronizando con Chatwoot');
             console.error('Chatwoot create error:', createResult.error);
@@ -100,39 +137,31 @@ export function useChatState(contactId) {
           );
 
           if (sendResult.success) {
-            const syncedMessage = {
-              ...userMessage,
-              synced: true,
-              chatwootId: sendResult.messageId,
-            };
-
-            const syncedMessages = updatedMessages.map((m) =>
-              m.id === userMessage.id ? syncedMessage : m
-            );
-
-            setMessages(syncedMessages);
-            saveMessagesToStorage(syncedMessages, conversationId);
+            // Cargar mensajes reales de Chatwoot después de enviar
+            await new Promise((resolve) => setTimeout(resolve, 500)); // Esperar a que Chatwoot procese
+            const chatwootMessages = await loadMessagesFromChatwoot(conversationId);
+            
+            if (chatwootMessages && chatwootMessages.length > 0) {
+              setMessages(chatwootMessages);
+              saveMessagesToStorage(chatwootMessages, conversationId);
+            } else {
+              // Si no hay cambios, mantener los mensajes locales
+              const syncedMessage = {
+                ...userMessage,
+                synced: true,
+                chatwootId: sendResult.messageId,
+              };
+              const syncedMessages = updatedMessages.map((m) =>
+                m.id === userMessage.id ? syncedMessage : m
+              );
+              setMessages(syncedMessages);
+              saveMessagesToStorage(syncedMessages, conversationId);
+            }
           } else {
             setError('Error enviando mensaje');
             console.error('Chatwoot send error:', sendResult.error);
           }
         }
-
-        // TODO: Esperar respuesta del bot via webhook
-        // Por ahora, simular respuesta del bot
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-
-        const botMessage = {
-          id: generateUUID(),
-          content: 'Entiendo tu mensaje. Un experto te responderá pronto.',
-          sender: 'bot',
-          timestamp: new Date(),
-          synced: true,
-        };
-
-        const finalMessages = [...updatedMessages, botMessage];
-        setMessages(finalMessages);
-        saveMessagesToStorage(finalMessages, newConversationId || conversationId);
       } catch (err) {
         console.error('Error sending message:', err);
         setError(err.message);
@@ -140,7 +169,7 @@ export function useChatState(contactId) {
         setLoading(false);
       }
     },
-    [messages, conversationId, contactId, saveMessagesToStorage]
+    [messages, conversationId, contactId, saveMessagesToStorage, loadMessagesFromChatwoot]
   );
 
   // Agregar mensaje del bot (para respuestas preprogramadas de chips)
@@ -180,5 +209,6 @@ export function useChatState(contactId) {
     addBotMessage,
     clearChat,
     loadMessagesFromStorage,
+    loadMessagesFromChatwoot,
   };
 }

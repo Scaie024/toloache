@@ -1,0 +1,15 @@
+tunnel: scaie-tunnel
+credentials-file: /Users/arturopinzon/.cloudflare/scaie-tunnel.json
+
+ingress:
+  # Redirigir /api/* al backend en puerto 3003
+  - hostname: inicio.scaie.com.mx
+    path: /api/*
+    service: http://localhost:3003
+  
+  # Redirigir todo lo demás al frontend en puerto 3002
+  - hostname: inicio.scaie.com.mx
+    service: http://localhost:3002
+  
+  # Wildcard para cualquier otro host
+  - service: http_status:404

@@ -2,13 +2,23 @@ import { API, URLS } from '../utils/constants.js';
 
 class ChatwootAPI {
   constructor() {
-    this.baseURL = URLS.chatwoot;
-    this.token = API.token;
-    this.accountId = API.accountId;
-    this.headers = {
-      'Content-Type': 'application/json',
-      'api_access_token': this.token,
-    };
+    // Detectar si estamos en tunnel o localhost
+    const isDevelopment = window.location.hostname === 'localhost';
+    
+    // Todo apunta a la misma URL
+    // En desarrollo: localhost:3001 (backend proxy)
+    // En producción: inicio.scaie.com.mx (tunnel expone el backend en 3001)
+    if (isDevelopment) {
+      this.baseURL = 'http://localhost:3001/api';
+    } else {
+      this.baseURL = `${window.location.protocol}//${window.location.host}/api`;
+    }
+    
+    console.log('Chatwoot API initialized:', { 
+      baseURL: this.baseURL,
+      hostname: window.location.hostname,
+      isDevelopment
+    });
   }
 
   /**
@@ -22,39 +32,44 @@ class ChatwootAPI {
     try {
       const payload = {
         name: name.trim(),
-        email: email.trim() || undefined,
+        ...(email && { email: email.trim() }),
         custom_attributes: {
           ...customAttributes,
-          createdAt: new Date().toISOString(),
+          source: 'SCAIE Web',
+          consent: true,
+          consent_ts: Date.now(),
         },
       };
 
-      // Filtrar undefined
-      Object.keys(payload).forEach(
-        (key) => payload[key] === undefined && delete payload[key]
-      );
+      const url = `${this.baseURL}/chatwoot/contacts`;
+      console.log('Creating contact:', { url, payload });
 
-      const response = await fetch(
-        `${this.baseURL}/api/v1/accounts/${this.accountId}/contacts`,
-        {
-          method: 'POST',
-          headers: this.headers,
-          body: JSON.stringify(payload),
-        }
-      );
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      console.log('Response status:', response.status, response.statusText);
 
       if (!response.ok) {
-        throw new Error(`Chatwoot API Error: ${response.statusText}`);
+        const errorText = await response.text();
+        console.error('API Error response:', errorText);
+        throw new Error(`Backend Error: ${response.status} ${response.statusText} - ${errorText}`);
       }
 
       const data = await response.json();
+      console.log('Contact created:', data);
+      
       return {
         success: true,
-        contactId: data.contact?.id,
+        contactId: data.contactId,
         data: data.contact,
       };
     } catch (error) {
-      console.error('Error creating/updating contact:', error);
+      console.error('Error creating/updating contact:', error.message);
       return {
         success: false,
         error: error.message,
@@ -71,52 +86,53 @@ class ChatwootAPI {
   async createConversationAndMessage(contactId, message) {
     try {
       // Primero crear la conversación
-      const conversationResponse = await fetch(
-        `${this.baseURL}/api/v1/accounts/${this.accountId}/conversations`,
-        {
-          method: 'POST',
-          headers: this.headers,
-          body: JSON.stringify({
-            contact_id: contactId,
-            inbox_id: 1, // Ajusta según tu inbox en Chatwoot
-          }),
-        }
-      );
+      const conversationUrl = `${this.baseURL}/chatwoot/conversations`;
+      const conversationResponse = await fetch(conversationUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          contact_id: contactId,
+        }),
+      });
 
       if (!conversationResponse.ok) {
-        throw new Error(`Failed to create conversation: ${conversationResponse.statusText}`);
+        const errorText = await conversationResponse.text();
+        throw new Error(`Failed to create conversation: ${conversationResponse.status} - ${errorText}`);
       }
 
       const conversationData = await conversationResponse.json();
-      const conversationId = conversationData.conversation?.id;
+      const conversationId = conversationData.conversationId;
 
       if (!conversationId) {
         throw new Error('No conversation ID returned');
       }
 
-      // Enviar mensaje
-      const messageResponse = await fetch(
-        `${this.baseURL}/api/v1/accounts/${this.accountId}/conversations/${conversationId}/messages`,
-        {
-          method: 'POST',
-          headers: this.headers,
-          body: JSON.stringify({
-            content: message,
-            message_type: 0, // 0 = incoming
-          }),
-        }
-      );
+      // Enviar mensaje usando endpoint correcto
+      const messageUrl = `${this.baseURL}/chatwoot/messages`;
+      const messageResponse = await fetch(messageUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          conversation_id: conversationId,
+          content: message,
+        }),
+      });
 
       if (!messageResponse.ok) {
-        throw new Error(`Failed to send message: ${messageResponse.statusText}`);
+        const errorText = await messageResponse.text();
+        throw new Error(`Failed to send message: ${messageResponse.status} - ${errorText}`);
       }
 
       const messageData = await messageResponse.json();
       return {
         success: true,
         conversationId: conversationId,
-        messageId: messageData.message?.id,
-        data: messageData.message,
+        messageId: messageData.messageId,
+        data: messageData.data,
       };
     } catch (error) {
       console.error('Error creating conversation:', error);
@@ -135,27 +151,28 @@ class ChatwootAPI {
    */
   async sendMessage(conversationId, message) {
     try {
-      const response = await fetch(
-        `${this.baseURL}/api/v1/accounts/${this.accountId}/conversations/${conversationId}/messages`,
-        {
-          method: 'POST',
-          headers: this.headers,
-          body: JSON.stringify({
-            content: message,
-            message_type: 0, // 0 = incoming (usuario)
-          }),
-        }
-      );
+      const url = `${this.baseURL}/chatwoot/messages`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          conversation_id: conversationId,
+          content: message,
+        }),
+      });
 
       if (!response.ok) {
-        throw new Error(`Failed to send message: ${response.statusText}`);
+        const errorText = await response.text();
+        throw new Error(`Failed to send message: ${response.status} - ${errorText}`);
       }
 
       const data = await response.json();
       return {
         success: true,
-        messageId: data.message?.id,
-        data: data.message,
+        messageId: data.messageId,
+        data: data.data,
       };
     } catch (error) {
       console.error('Error sending message:', error);
@@ -173,16 +190,17 @@ class ChatwootAPI {
    */
   async getConversations(contactId) {
     try {
-      const response = await fetch(
-        `${this.baseURL}/api/v1/accounts/${this.accountId}/contacts/${contactId}/conversations`,
-        {
-          method: 'GET',
-          headers: this.headers,
-        }
-      );
+      const url = `${this.baseURL}/chatwoot/contacts/${contactId}/conversations`;
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
 
       if (!response.ok) {
-        throw new Error(`Failed to get conversations: ${response.statusText}`);
+        const errorText = await response.text();
+        throw new Error(`Failed to get conversations: ${response.status} - ${errorText}`);
       }
 
       const data = await response.json();
@@ -195,6 +213,47 @@ class ChatwootAPI {
       return {
         success: false,
         error: error.message,
+      };
+    }
+  }
+
+  /**
+   * Obtener mensajes de una conversación
+   * @param {number} conversationId - ID de la conversación
+   * @returns {Promise<object>} Lista de mensajes
+   */
+  async getMessages(conversationId) {
+    try {
+      const url = `${this.baseURL}/chatwoot/conversations/${conversationId}/messages`;
+      console.log('Fetching messages from:', url);
+
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`Failed to get messages: ${response.status} - ${errorText}`);
+      }
+
+      const data = await response.json();
+      console.log('Messages retrieved:', data.count, 'messages');
+
+      return {
+        success: true,
+        messages: data.messages || [],
+        count: data.count || 0,
+        data: data.data,
+      };
+    } catch (error) {
+      console.error('Error getting messages:', error);
+      return {
+        success: false,
+        error: error.message,
+        messages: [],
       };
     }
   }

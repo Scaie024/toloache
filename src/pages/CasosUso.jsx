@@ -1,19 +1,22 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
+import LegalesModal from '../components/LegalesModal.jsx';
 
 export function CasosUso() {
+  const [legalesOpen, setLegalesOpen] = useState(false);
   return (
     <>
-      <Header />
-      <main>
-        <div style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
-          <h1>Casos de Uso: Historias Reales de Transformación.</h1>
+      <Header onLegalesClick={() => setLegalesOpen(true)} />
+      <main className="container-center">
+        <div className="page-wrapper" role="region" aria-labelledby="casosuso-titulo">
+          <h1 id="casosuso-titulo">Casos de Uso: Historias Reales de Transformación.</h1>
           <p>Cómo ayudamos a empresas como la tuya a ganar eficiencia con ROI {'>'}250%.</p>
           {/* Casos detallados */}
         </div>
       </main>
       <Footer />
+      <LegalesModal isOpen={legalesOpen} onClose={() => setLegalesOpen(false)} />
     </>
   );
 }

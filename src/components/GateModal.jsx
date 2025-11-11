@@ -1,7 +1,8 @@
 import React from 'react';
-import { TEXTS } from '../utils/constants.js';
+import { COLORS, TEXTS } from '../utils/constants.js';
+import '../styles/GateModal.css';
 
-export function GateModal({
+export default function GateModal({
   isOpen,
   name,
   setName,
@@ -15,103 +16,79 @@ export function GateModal({
 }) {
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    onActivate();
-  };
+  const isValid = name.trim() && acceptPrivacy;
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content">
-        <div className="modal-header">
-          <h2>{TEXTS.home.gate.title}</h2>
+    <div className="gate-overlay">
+      <div className="gate-modal">
+        <div className="gate-header">
+          <h2 className="gate-title">{TEXTS.home.gate.title}</h2>
+          <p className="gate-description">{TEXTS.home.gate.description}</p>
         </div>
 
-        <div className="modal-body">
-          <p>{TEXTS.home.gate.description}</p>
-
-          <form onSubmit={handleSubmit}>
+        <form className="gate-form" onSubmit={(e) => { e.preventDefault(); onActivate(); }}>
+          <div className="form-group">
+            <label htmlFor="name" className="form-label">Nombre o alias</label>
             <input
+              id="name"
               type="text"
-              placeholder={TEXTS.home.gate.placeholder}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              required
+              placeholder={TEXTS.home.gate.placeholder}
+              className="form-input"
               disabled={loading}
-              style={{
-                width: '100%',
-                padding: '0.75rem 1rem',
-                marginBottom: '1rem',
-                border: '1px solid #000000',
-                borderRadius: '4px',
-                fontFamily: "'Archivo', sans-serif",
-              }}
+              required
             />
+          </div>
 
+          <div className="form-group">
+            <label htmlFor="email" className="form-label">Email (opcional)</label>
             <input
+              id="email"
               type="email"
-              placeholder="Tu email (opcional)"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              placeholder="tu@email.com"
+              className="form-input"
               disabled={loading}
-              style={{
-                width: '100%',
-                padding: '0.75rem 1rem',
-                marginBottom: '1rem',
-                border: '1px solid #000000',
-                borderRadius: '4px',
-                fontFamily: "'Archivo', sans-serif",
-              }}
             />
+          </div>
 
-            <div className="checkbox-wrapper">
-              <input
-                type="checkbox"
-                id="privacy"
-                checked={acceptPrivacy}
-                onChange={(e) => setAcceptPrivacy(e.target.checked)}
-                disabled={loading}
-              />
-              <label htmlFor="privacy">{TEXTS.home.gate.checkbox}</label>
-            </div>
-
-            {error && (
-              <div
-                style={{
-                  color: '#dc2626',
-                  fontSize: '0.875rem',
-                  marginBottom: '1rem',
-                  padding: '0.75rem',
-                  backgroundColor: '#fee2e2',
-                  borderRadius: '4px',
-                }}
-              >
-                {error}
-              </div>
-            )}
-
-            <button
-              type="submit"
+          <div className="form-group checkbox-group">
+            <input
+              id="privacy"
+              type="checkbox"
+              checked={acceptPrivacy}
+              onChange={(e) => setAcceptPrivacy(e.target.checked)}
+              className="form-checkbox"
               disabled={loading}
-              style={{
-                width: '100%',
-                padding: '0.75rem 1rem',
-                backgroundColor: '#000000',
-                color: '#e4e2dd',
-                border: 'none',
-                borderRadius: '4px',
-                fontWeight: 900,
-                cursor: loading ? 'not-allowed' : 'pointer',
-                opacity: loading ? 0.6 : 1,
-              }}
-            >
-              {loading ? 'Activando...' : TEXTS.home.gate.button}
-            </button>
-          </form>
-        </div>
+              required
+            />
+            <label htmlFor="privacy" className="checkbox-label">
+              {TEXTS.home.gate.checkbox}
+            </label>
+          </div>
+
+          {error && (
+            <div className="error-message">
+              <span className="error-icon">⚠</span>
+              <p>{error}</p>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={!isValid || loading}
+            className="gate-button"
+          >
+            {loading ? 'Activando...' : TEXTS.home.gate.button}
+          </button>
+        </form>
+
+        <p className="gate-footer">
+          Tus datos están protegidos bajo LFPDPPP
+        </p>
       </div>
     </div>
   );
 }
-
-export default GateModal;

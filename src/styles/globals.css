@@ -34,6 +34,56 @@ body {
   overflow-x: hidden;
 }
 
+/* Design tokens */
+:root {
+  --color-bg: #e4e2dd;
+  --color-fg: #000000;
+  --color-accent: #22c55e;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md: 0 6px 18px rgba(0,0,0,0.12);
+  --container-max: 1100px;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --focus-ring: 0 0 0 3px rgba(34,197,94,0.30);
+}
+
+/* Utility classes */
+.container-center {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+
+.page-wrapper {
+  background: #ffffff;
+  margin-top: var(--space-12);
+  margin-bottom: var(--space-12);
+  padding: var(--space-8) var(--space-8) var(--space-12);
+  border: 2px solid #000000;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Focus visible for accessibility */
+:where(button, a, input, textarea, textarea, [role="button"]):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 12px;
+}
+
 /* Tipografía base */
 h1, h2, h3, h4, h5, h6 {
   font-weight: 900;
