@@ -8,6 +8,7 @@ export function useChatState(contactId) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const pollRef = useRef(null);
+  const prevMessageIdsRef = useRef([]);
 
   // Cargar mensajes desde Chatwoot
   const loadMessagesFromChatwoot = useCallback(
@@ -98,20 +99,18 @@ export function useChatState(contactId) {
               chatwootId: msg.id,
             }));
 
-          // Comparar por lista de IDs de Chatwoot para detectar cambios reales
-          const currentChatwootIds = messages.map(m => m.chatwootId).filter(Boolean);
+          // Comparar con el estado anterior usando ref para evitar loop infinito
           const newChatwootIds = chatwootMessages.map(m => m.chatwootId);
-          
-          const hasChange = JSON.stringify(currentChatwootIds) !== JSON.stringify(newChatwootIds);
+          const hasChange = JSON.stringify(prevMessageIdsRef.current) !== JSON.stringify(newChatwootIds);
 
           if (hasChange) {
+            prevMessageIdsRef.current = newChatwootIds;
             setMessages(chatwootMessages);
             saveMessagesToStorage(chatwootMessages, conversationId);
           }
         }
       } catch (e) {
-        // No cortar la experiencia; sólo dejar constancia
-        console.warn('Polling messages failed:', e?.message || e);
+        console.error('Polling messages failed:', e?.message || e);
       }
     };
 
@@ -123,7 +122,8 @@ export function useChatState(contactId) {
       if (pollRef.current) clearInterval(pollRef.current);
       pollRef.current = null;
     };
-  }, [conversationId, messages, saveMessagesToStorage]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [conversationId]);
 
   // Enviar mensaje del usuario
   const sendMessage = useCallback(
