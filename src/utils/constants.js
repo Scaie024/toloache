@@ -9,11 +9,15 @@ export const COLORS = {
 export const URLS = {
   chatwoot: import.meta.env.VITE_CHATWOOT_URL || 'https://chatwoot.scaie.com.mx',
   webhook: import.meta.env.VITE_WEBHOOK_URL || 'https://inicio.scaie.com.mx/chatwoot/webhook',
+  whatsapp: 'https://wa.me/525625041732',
+  discoveryForm: import.meta.env.VITE_DISCOVERY_FORM_URL || 'https://inicio.scaie.com.mx/form/descubrimiento',
+  schedule15: import.meta.env.VITE_SCHEDULE_15_URL || 'https://cal.com/tu-usuario/intro-15'
 };
 
 // API
 export const API = {
-  token: import.meta.env.VITE_CHATWOOT_API_TOKEN || 'eLDcdQegUGSQnHDX3cbBKGEp',
+  // No exponer tokens en el cliente. Usa el backend proxy para firmar peticiones.
+  token: import.meta.env.VITE_CHATWOOT_API_TOKEN || '',
   accountId: import.meta.env.VITE_CHATWOOT_ACCOUNT_ID || '1',
 };
 
@@ -26,7 +30,7 @@ export const TEXTS = {
   },
   home: {
     title: 'Conversa con scAI.',
-    subtitle: 'Te puede explicar cualquiera de nuestros productos y hacer casos de uso, aclarar cualquier duda de nosotros. Todo con datos seguros y locales, cumpliendo LFPDPPP para tu confianza total. Empieza con una conversación simple —no necesitas ser experto, solo cuéntanos tu desafío, y te guiamos paso a paso hacia soluciones open-source que se adaptan a tu escala y necesidades.',
+    subtitle: 'Explora productos, costos y casos reales en una charla simple y directa. Tus datos se procesan localmente y con LFPDPPP —para que preguntes con confianza. Cuéntanos tu contexto y te guiamos a la mejor solución open‑source para tu escala, paso a paso y sin jerga técnica.',
     gate: {
       title: 'Activa tu chat',
       description: 'Ingresa tu nombre o alias para activar el chat y empezar la conversación personalizada (requerido para registrar contacto y respuestas fluidas, como en WhatsApp). Esto nos ayuda a hacer la experiencia más útil y personalizada, con todo protegido desde el primer momento.',

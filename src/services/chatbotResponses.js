@@ -85,11 +85,9 @@ Descuentos disponibles: 10% anual, 15% grupos >15 personas, bundles con Agente+.
  * @param {string} userMessage - Mensaje del usuario (para contexto)
  * @returns {object} Objeto con mensaje y metadata
  */
-export function generateChatbotResponse(action, userMessage = '') {
+export function generateChatbotResponse(action) {
   // Si es una acción de chip, retornar respuesta directa
-  if (chatbotResponses[action]) {
-    return chatbotResponses[action];
-  }
+  if (chatbotResponses[action]) return chatbotResponses[action];
 
   // Si es diagnóstico paso 2 o 3, retornar paso siguiente
   if (action === 'diagnostico_next') {

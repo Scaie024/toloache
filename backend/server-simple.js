@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url';
 import fs from 'fs';
 import helmet from 'helmet';
 import compression from 'compression';
+import crypto from 'crypto';
 
 dotenv.config({ path: './backend/.env' });
 
@@ -15,7 +16,7 @@ const __dirname = path.dirname(__filename);
 const projectRoot = path.join(__dirname, '..');
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3003;
 
 // Middleware
 app.use(cors({
@@ -41,6 +42,8 @@ const requireEnv = (key, fallback = undefined) => {
 const CHATWOOT_URL = requireEnv('CHATWOOT_URL','https://chatwoot.scaie.com.mx');
 const CHATWOOT_TOKEN = requireEnv('CHATWOOT_TOKEN');
 const ACCOUNT_ID = requireEnv('ACCOUNT_ID','1');
+// Permitir configurar el inbox numérico por ENV (evitar hardcode 1)
+const INBOX_ID = parseInt(requireEnv('INBOX_ID', '1'), 10) || 1;
 const INBOX_IDENTIFIER = requireEnv('INBOX_IDENTIFIER','');
 const USER_IDENTITY_KEY = requireEnv('USER_IDENTITY_KEY','');
 
@@ -89,7 +92,7 @@ app.post('/api/chatwoot/contacts', async (req, res) => {
 
     console.log('[POST /contacts] Creating contact:', payload.name);
 
-    const response = await fetchWithTimeout(
+    let response = await fetchWithTimeout(
       `${CHATWOOT_URL}/api/v1/accounts/${ACCOUNT_ID}/contacts`,
       {
         method: 'POST',
@@ -98,12 +101,36 @@ app.post('/api/chatwoot/contacts', async (req, res) => {
       }
     );
 
+    // Si da 422 (p. ej., email duplicado), intentar recuperar contacto existente por email
     if (!response.ok) {
       const errorText = await response.text();
       console.error('[POST /contacts] Chatwoot error:', response.status, errorText);
+      if (response.status === 422 && email) {
+        try {
+          console.log('[POST /contacts] Attempting upsert: searching existing contact by email');
+          const searchResp = await fetchWithTimeout(
+            `${CHATWOOT_URL}/api/v1/accounts/${ACCOUNT_ID}/contacts/search?q=${encodeURIComponent(email.trim())}`,
+            { headers: chatwootHeaders }
+          );
+          if (searchResp.ok) {
+            const searchData = await searchResp.json();
+            const found = (searchData.payload?.data || searchData.data || []).find(c => (c.email || '').toLowerCase() === email.trim().toLowerCase());
+            if (found?.id) {
+              console.log('[POST /contacts] Upsert hit: returning existing contact id', found.id);
+              return res.json({ success: true, contactId: found.id, data: { contact: found, upsert: true } });
+            }
+          } else {
+            const t = await searchResp.text();
+            console.warn('[POST /contacts] Search by email failed:', searchResp.status, t);
+          }
+        } catch (e) {
+          console.warn('[POST /contacts] Upsert search error:', e.message);
+        }
+      }
       return res.status(response.status).json({
         error: 'Chatwoot API error',
         status: response.status,
+        details: errorText,
       });
     }
 
@@ -148,8 +175,8 @@ app.post('/api/chatwoot/conversations', async (req, res) => {
         headers: chatwootHeaders,
         body: JSON.stringify({
           source_id: uniqueSourceId,
-          inbox_id: 1,
-          contact_id: parseInt(contact_id),
+          inbox_id: INBOX_ID,
+          contact_id: parseInt(contact_id, 10),
         }),
       }
     );
@@ -282,6 +309,76 @@ app.get('/api/chatwoot/conversations/:conversation_id/messages', async (req, res
 });
 
 /**
+ * GET /api/chatwoot/conversations
+ * Listar conversaciones por contact_id (proxy a Chatwoot)
+ */
+app.get('/api/chatwoot/conversations', async (req, res) => {
+  try {
+    const { contact_id } = req.query;
+    if (!contact_id) {
+      return res.status(400).json({ error: 'contact_id is required' });
+    }
+
+    console.log('[GET /conversations] Listing for contact:', contact_id);
+
+    const url = `${CHATWOOT_URL}/api/v1/accounts/${ACCOUNT_ID}/contacts/${contact_id}/conversations`;
+    const response = await fetchWithTimeout(url, { headers: chatwootHeaders });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('[GET /conversations] Chatwoot error:', response.status, errorText);
+      return res.status(response.status).json({
+        error: 'Chatwoot API error',
+        status: response.status,
+        details: errorText,
+      });
+    }
+
+    const data = await response.json();
+    const conversations = data.payload?.conversations || data.conversations || data || [];
+    return res.json({ success: true, conversations, count: conversations.length });
+  } catch (error) {
+    console.error('[GET /conversations] Error:', error.message);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+/**
+ * GET /api/chatwoot/contacts/:contact_id/conversations
+ * Alternative route with path parameters (matching the API pattern)
+ */
+app.get('/api/chatwoot/contacts/:contact_id/conversations', async (req, res) => {
+  try {
+    const { contact_id } = req.params;
+    if (!contact_id) {
+      return res.status(400).json({ error: 'contact_id is required' });
+    }
+
+    console.log('[GET /contacts/:contact_id/conversations] Listing for contact:', contact_id);
+
+    const url = `${CHATWOOT_URL}/api/v1/accounts/${ACCOUNT_ID}/contacts/${contact_id}/conversations`;
+    const response = await fetchWithTimeout(url, { headers: chatwootHeaders });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('[GET /contacts/:contact_id/conversations] Chatwoot error:', response.status, errorText);
+      return res.status(response.status).json({
+        error: 'Chatwoot API error',
+        status: response.status,
+        details: errorText,
+      });
+    }
+
+    const data = await response.json();
+    const conversations = data.payload?.conversations || data.conversations || data || [];
+    return res.json({ success: true, conversations, count: conversations.length });
+  } catch (error) {
+    console.error('[GET /contacts/:contact_id/conversations] Error:', error.message);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+/**
  * POST /api/chatwoot/webhook
  * Webhook para recibir mensajes de Chatwoot (respuestas de agentes)
  * Chatwoot enviará un POST aquí cuando un agente responda un mensaje
@@ -323,6 +420,59 @@ app.post('/api/chatwoot/webhook', (req, res) => {
  */
 app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', timestamp: new Date().toISOString() });
+});
+
+/**
+ * GET /api/chatwoot/diagnostics
+ * Verifica conectividad y credenciales contra Chatwoot (solo GET)
+ */
+app.get('/api/chatwoot/diagnostics', async (req, res) => {
+  try {
+    // Endpoint ligero: listar inboxes del account
+    const url = `${CHATWOOT_URL}/api/v1/accounts/${ACCOUNT_ID}/inboxes`;
+    const response = await fetchWithTimeout(url, { headers: chatwootHeaders }, 6000);
+    const text = await response.text();
+    let info = null;
+    try { info = JSON.parse(text); } catch (_) {}
+
+    if (!response.ok) {
+      return res.status(response.status).json({
+        ok: false,
+        status: response.status,
+        reason: 'Chatwoot responded with error',
+        body: text?.slice(0, 400),
+      });
+    }
+
+    const count = Array.isArray(info) ? info.length : (info?.payload?.length || 0);
+    return res.json({ ok: true, status: response.status, inboxCount: count });
+  } catch (error) {
+    return res.status(500).json({ ok: false, error: error.message });
+  }
+});
+
+/**
+ * POST /api/chatwoot/identity
+ * Genera identifier_hash para Secure Mode del widget
+ * body: { identifier: string }
+ */
+app.post('/api/chatwoot/identity', (req, res) => {
+  try {
+    const { identifier } = req.body || {};
+    if (!identifier) {
+      return res.status(400).json({ error: 'identifier is required' });
+    }
+    if (!USER_IDENTITY_KEY) {
+      return res.status(500).json({ error: 'USER_IDENTITY_KEY not configured on server' });
+    }
+    const hmac = crypto
+      .createHmac('sha256', USER_IDENTITY_KEY)
+      .update(identifier)
+      .digest('hex');
+    return res.json({ identifier, identifier_hash: hmac });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
 });
 
 // Servir frontend compilado
@@ -387,5 +537,6 @@ app.listen(PORT, () => {
   console.log(`  Backend API: http://localhost:${PORT}/api`);
   console.log(`  Chatwoot URL: ${CHATWOOT_URL}`);
   console.log(`  Account ID: ${ACCOUNT_ID}`);
+  console.log(`  Inbox ID: ${INBOX_ID}`);
   console.log(`  Inbox Identifier: ${INBOX_IDENTIFIER}\n`);
 });

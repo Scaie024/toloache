@@ -1,6 +1,12 @@
 #!/bin/bash
 
+set -e
+
+# BASE_URL puede apuntar al dominio o localhost
+BASE_URL="${BASE_URL:-http://localhost:3001}"
+
 echo "🔍 === VERIFICACIÓN RÁPIDA DEL SISTEMA ==="
+echo "Target: $BASE_URL"
 echo ""
 
 # Colores
@@ -10,7 +16,7 @@ NC='\033[0m'
 
 # Test 1: Health Check
 echo "1️⃣ Health Check..."
-HEALTH=$(curl -s http://localhost:3001/api/health)
+HEALTH=$(curl -s "$BASE_URL/api/health" || true)
 if echo $HEALTH | grep -q "OK"; then
   echo -e "${GREEN}✅ Servidor Express corriendo${NC}"
 else
@@ -20,7 +26,7 @@ fi
 
 # Test 2: Crear Contacto
 echo "2️⃣ Crear contacto..."
-CONTACT=$(curl -s -X POST http://localhost:3001/api/chatwoot/contacts \
+CONTACT=$(curl -s -X POST "$BASE_URL/api/chatwoot/contacts" \
   -H "Content-Type: application/json" \
   -d '{"name":"Verify_'$(date +%s)'"}')
 CONTACT_ID=$(echo $CONTACT | jq -r '.contactId')
@@ -33,7 +39,7 @@ fi
 
 # Test 3: Crear Conversación
 echo "3️⃣ Crear conversación..."
-CONV=$(curl -s -X POST http://localhost:3001/api/chatwoot/conversations \
+CONV=$(curl -s -X POST "$BASE_URL/api/chatwoot/conversations" \
   -H "Content-Type: application/json" \
   -d '{"contact_id":'$CONTACT_ID'}')
 CONV_ID=$(echo $CONV | jq -r '.conversationId')
@@ -46,7 +52,7 @@ fi
 
 # Test 4: Enviar Mensaje
 echo "4️⃣ Enviar mensaje..."
-MSG=$(curl -s -X POST http://localhost:3001/api/chatwoot/messages \
+MSG=$(curl -s -X POST "$BASE_URL/api/chatwoot/messages" \
   -H "Content-Type: application/json" \
   -d '{"conversation_id":'$CONV_ID',"content":"Test verification"}')
 MSG_ID=$(echo $MSG | jq -r '.messageId')
@@ -60,7 +66,7 @@ fi
 # Test 5: Obtener Mensajes
 echo "5️⃣ Obtener mensajes..."
 sleep 1
-GET_MSGS=$(curl -s http://localhost:3001/api/chatwoot/conversations/$CONV_ID/messages)
+GET_MSGS=$(curl -s "$BASE_URL/api/chatwoot/conversations/$CONV_ID/messages")
 MSG_COUNT=$(echo $GET_MSGS | jq -r '.count')
 if [ "$MSG_COUNT" -gt 0 ]; then
   echo -e "${GREEN}✅ Mensajes obtenidos: $MSG_COUNT${NC}"
@@ -73,7 +79,10 @@ echo ""
 echo -e "${GREEN}🎉 ===== SISTEMA 100% OPERATIVO =====${NC}"
 echo ""
 echo "Acceso:"
-echo "  - Frontend: https://inicio.scaie.com.mx"
-echo "  - Backend: http://localhost:3001"
+echo "  - Frontend (Domain): https://inicio.scaie.com.mx"
+echo "  - Backend Local: http://localhost:3001"
+echo "  - Backend Domain: https://inicio.scaie.com.mx/api"
 echo "  - Chatwoot: https://chatwoot.scaie.com.mx"
+echo ""
+echo "Usa: BASE_URL=https://inicio.scaie.com.mx bash verify.sh"
 echo ""

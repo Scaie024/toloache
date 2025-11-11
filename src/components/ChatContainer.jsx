@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { COLORS, TEXTS } from '../utils/constants.js';
-import { SendIcon, LoadingDotsIcon } from './Icons.jsx';
+import { TEXTS } from '../utils/constants.js';
+import { SendIcon, LoadingDotsIcon, SparkIcon } from './Icons.jsx';
 import '../styles/ChatContainer.css';
 
 export default function ChatContainer({
@@ -9,9 +9,11 @@ export default function ChatContainer({
   messages,
   conversationId,
   loading,
+  error,
   onSendMessage,
   onChipClick,
   userName,
+  showPersistentChips = true,
 }) {
   const [input, setInput] = useState('');
   const messagesEndRef = useRef(null);
@@ -38,14 +40,24 @@ export default function ChatContainer({
   };
 
   return (
-    <div className="chat-container">
+    <div className="chat-container" role="region" aria-label="Chat principal">
       {/* Header del Chat */}
       <div className="chat-header">
         <div className="header-inner">
           <h1 className="header-title">{title}</h1>
           <p className="header-subtitle">{subtitle}</p>
+          {userName && (
+            <p className="header-user" aria-live="polite">Hola, {userName}.</p>
+          )}
         </div>
       </div>
+
+      {/* Estado de error */}
+      {error && (
+        <div className="chat-error" role="alert" aria-live="assertive">
+          <p>Hubo un problema al conectar con el chat. Puedes intentar de nuevo o escribirnos por WhatsApp.</p>
+        </div>
+      )}
 
       {/* Area de mensajes */}
       <div
@@ -86,9 +98,9 @@ export default function ChatContainer({
         )}
       </div>
 
-      {/* Chips de opciones - solo si no hay conversación */}
-      {!conversationId && messages.length === 0 && (
-        <div className="chips-container">
+      {/* Chips persistentes */}
+      {showPersistentChips && (
+        <div className="chips-container chips-sticky">
           <div className="chips-inner">
             <p className="chips-label">OPCIONES RÁPIDAS</p>
             <div className="chips-grid">
@@ -98,8 +110,11 @@ export default function ChatContainer({
                   className="chip-button"
                   onClick={() => onChipClick(chip.action)}
                   type="button"
+                  aria-label={chip.label}
                 >
-                  <span className="chip-text">{chip.label}</span>
+                  <span className="chip-text" style={{display:'inline-flex', alignItems:'center', gap:6}}>
+                    <SparkIcon size={14} /> {chip.label}
+                  </span>
                 </button>
               ))}
             </div>
@@ -108,7 +123,7 @@ export default function ChatContainer({
       )}
 
       {/* Input Area */}
-      <div className="chat-input-container">
+      <div className="chat-input-container" aria-label="Enviar mensaje">
         <div className="input-inner">
           <textarea
             className="chat-textarea"
@@ -128,6 +143,14 @@ export default function ChatContainer({
           >
             <SendIcon />
           </button>
+          <a
+            href={`https://wa.me/525625041732?text=${encodeURIComponent(input.trim() || 'Hola, quiero más información de scAIe')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="send-btn wa-btn"
+            aria-label="Enviar por WhatsApp"
+            title="Enviar esta consulta por WhatsApp"
+          >WA</a>
         </div>
         <p className="input-hint">Presiona Enter para enviar</p>
       </div>

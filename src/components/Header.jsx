@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { TEXTS } from '../utils/constants.js';
+import ThemeToggle from './ThemeToggle.jsx';
 import '../styles/Header.css';
 
 export default function Header({ onLegalesClick, onLogoClick }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
+  // navigate currently unused; removed to keep linter clean
   const navMap = {
     'Inicio': '/',
     'Escalados(2)': '/escalados',
@@ -16,14 +17,14 @@ export default function Header({ onLegalesClick, onLogoClick }) {
   };
 
   return (
-    <header className="header">
+    <header className="header" role="banner">
       <div className="header-container">
         <div className="logo">
           <h1 className="logo-text">
             <Link
               to="/"
               className="logo-link"
-              onClick={(e) => {
+              onClick={() => {
                 if (onLogoClick) onLogoClick();
               }}
             >
@@ -52,6 +53,8 @@ export default function Header({ onLegalesClick, onLogoClick }) {
           </ul>
         </nav>
 
+        <ThemeToggle className="hide-mobile" />
+
         <button
           className="legales-button"
           onClick={onLegalesClick}
@@ -63,13 +66,31 @@ export default function Header({ onLegalesClick, onLogoClick }) {
         <button
           className={`mobile-menu-button ${mobileMenuOpen ? 'active' : ''}`}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label="Abrir menú"
         >
           <span></span>
           <span></span>
           <span></span>
         </button>
       </div>
+      {mobileMenuOpen && (
+        <div className="mobile-nav-panel" role="dialog" aria-label="Menú navegación">
+          <ul>
+            {TEXTS.header.nav.map((label,i) => (
+              <li key={i}>
+                <Link
+                  to={navMap[label] || '#'}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="mobile-nav-link"
+                >{label}</Link>
+              </li>
+            ))}
+            <li>
+              <button className="mobile-nav-link" onClick={() => { setMobileMenuOpen(false); onLegalesClick && onLegalesClick(); }}>Legales</button>
+            </li>
+          </ul>
+        </div>
+      )}
     </header>
   );
 }

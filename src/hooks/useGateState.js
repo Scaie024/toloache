@@ -57,6 +57,24 @@ export function useGateState() {
             activatedAt: new Date().toISOString(),
           })
         );
+
+        // Actualizar widget Chatwoot si está embebido
+        if (typeof window !== 'undefined' && window.$chatwoot) {
+          try {
+            window.$chatwoot.setUser({
+              identifier: `scaie-${result.contactId}`,
+              name: cleanName,
+              email: cleanEmail || undefined,
+            });
+            window.$chatwoot.setCustomAttributes({
+              acceptedPrivacy: true,
+              activatedAt: new Date().toISOString(),
+              source: 'inicio.scaie.com.mx',
+            });
+          } catch (e) {
+            console.warn('No se pudo sincronizar usuario con widget Chatwoot:', e.message);
+          }
+        }
       } else {
         setError(result.error || 'Error al activar el chat');
       }
@@ -66,7 +84,7 @@ export function useGateState() {
     } finally {
       setLoading(false);
     }
-  }, [name, email, acceptPrivacy, validateForm]);
+  }, [name, email, validateForm]);
 
   // Cargar contacto de localStorage si existe
   const loadExistingContact = useCallback(() => {
@@ -78,6 +96,23 @@ export function useGateState() {
         setName(data.name);
         setEmail(data.email || '');
         setIsOpen(false);
+
+        // Re-hidratar datos en widget si existe
+        if (typeof window !== 'undefined' && window.$chatwoot) {
+          try {
+            window.$chatwoot.setUser({
+              identifier: `scaie-${data.contactId}`,
+              name: data.name,
+              email: data.email || undefined,
+            });
+            window.$chatwoot.setCustomAttributes({
+              restoredSession: true,
+              source: 'inicio.scaie.com.mx',
+            });
+          } catch (e) {
+            console.warn('No se pudo rehidratar usuario en widget Chatwoot:', e.message);
+          }
+        }
       } catch (err) {
         console.error('Error loading contact:', err);
       }

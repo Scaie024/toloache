@@ -1,0 +1,24 @@
+# scAIe robots.txt - Optimizado para SEO
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.json$
+Disallow: /api/
+Crawl-delay: 1
+Request-rate: 30/60s
+
+# Google Bot - Sin restricciones
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+Request-rate: 100/60s
+
+# Bing Bot
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+Request-rate: 30/60s
+
+# Sitemap
+Sitemap: https://scaie.com.mx/sitemap.xml

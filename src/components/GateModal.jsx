@@ -1,5 +1,5 @@
 import React from 'react';
-import { COLORS, TEXTS } from '../utils/constants.js';
+import { TEXTS } from '../utils/constants.js';
 import '../styles/GateModal.css';
 
 export default function GateModal({
@@ -21,9 +21,14 @@ export default function GateModal({
   return (
     <div className="gate-overlay">
       <div className="gate-modal">
-        <div className="gate-header">
+        <div className="gate-header" role="heading" aria-level="2">
           <h2 className="gate-title">{TEXTS.home.gate.title}</h2>
           <p className="gate-description">{TEXTS.home.gate.description}</p>
+          <ul style={{fontSize:'0.65rem', lineHeight:'1.3', marginTop:'0.75rem', paddingLeft:'1rem'}}>
+            <li>Privacidad: Datos solo para ayudarte (agendar, seguimiento).</li>
+            <li>ARCO: Solicita {'>'} Verificación 24h {'>'} Respuesta 20 días.</li>
+            <li>Retención: Leads 12 meses, luego anonimización automática.</li>
+          </ul>
         </div>
 
         <form className="gate-form" onSubmit={(e) => { e.preventDefault(); onActivate(); }}>
@@ -54,7 +59,7 @@ export default function GateModal({
             />
           </div>
 
-          <div className="form-group checkbox-group">
+          <div className="form-group checkbox-group" role="group" aria-label="Aceptación privacidad">
             <input
               id="privacy"
               type="checkbox"
@@ -85,8 +90,8 @@ export default function GateModal({
           </button>
         </form>
 
-        <p className="gate-footer">
-          Tus datos están protegidos bajo LFPDPPP
+        <p className="gate-footer" style={{fontSize:'0.6rem'}}>
+          Datos cifrados (TLS). Puedes ejercer ARCO en cualquier momento.
         </p>
       </div>
     </div>

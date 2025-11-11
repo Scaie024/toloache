@@ -1,13 +1,26 @@
 #!/bin/bash
 
-# Script para iniciar Cloudflare Tunnel y exponer los servicios locales
+# Cloudflare Tunnel launcher for scAIe
+#
+# Two modes:
+# 1) Quick Tunnel (no auth required): exposes http://localhost:3001 under a temporary *.trycloudflare.com URL.
+# 2) Named Tunnel (requires cloudflared login + tunnel config): use your existing tunnel name.
 
-echo "Iniciando Cloudflare Tunnel para scAIe..."
-echo "Frontend (Vite): http://localhost:3002"
-echo "Backend (Express): http://localhost:3003"
+set -e
+
+MODE=${1:-quick}
+PORT=${PORT:-3001}
+
+echo "Iniciando Cloudflare Tunnel (${MODE})..."
+echo "Servicio a exponer: http://localhost:${PORT}"
 echo ""
 
-# Iniciar el tunnel con soporte para múltiples puertos
-cloudflared tunnel run scaie-tunnel \
-  --url http://localhost:3002 \
-  --metrics localhost:3000
+if [ "$MODE" = "quick" ]; then
+  echo "Usando Quick Tunnel (temporal *.trycloudflare.com)"
+  echo "Mostrando URL cuando esté lista..."
+  cloudflared tunnel --url http://localhost:${PORT}
+else
+  TUNNEL_NAME=${TUNNEL_NAME:-scaie-tunnel}
+  echo "Usando Named Tunnel: ${TUNNEL_NAME} (requiere cloudflared login y credenciales)"
+  cloudflared tunnel run ${TUNNEL_NAME}
+fi

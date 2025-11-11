@@ -13,15 +13,18 @@ YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
 echo -e "${YELLOW}1️⃣ Testing: Create Contact${NC}"
-echo "Payload: {name: 'Test User', email: 'test@scaie.com.mx'}"
+# Use a unique email per run to avoid 422 (duplicate email)
+EPOCH=$(date +%s)
+EMAIL="test+${EPOCH}@scaie.com.mx"
+echo "Payload: {name: 'Test User', email: '${EMAIL}'}"
 CONTACT_RESPONSE=$(curl -s -X POST $API_URL/chatwoot/contacts \
   -H "Content-Type: application/json" \
-  -d '{"name":"Test User","email":"test@scaie.com.mx"}')
+  -d '{"name":"Test User","email":"'${EMAIL}'"}')
 
 echo "Response:"
 echo "$CONTACT_RESPONSE" | python3 -m json.tool 2>/dev/null || echo "$CONTACT_RESPONSE"
 
-CONTACT_ID=$(echo "$CONTACT_RESPONSE" | python3 -c "import sys, json; print(json.load(sys.stdin).get('contactId', ''))" 2>/dev/null)
+CONTACT_ID=$(echo "$CONTACT_RESPONSE" | python3 -c "import sys, json; j=json.load(sys.stdin); print(j.get('contactId') or (j.get('data',{}).get('contact',{}).get('id') if isinstance(j.get('data'), dict) else ''))" 2>/dev/null)
 echo -e "${GREEN}Contact ID: $CONTACT_ID${NC}"
 echo ""
 

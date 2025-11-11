@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { generateUUID } from '../utils/helpers.js';
 import chatbotAPI from '../services/chatwootAPI.js';
 
@@ -7,6 +7,7 @@ export function useChatState(contactId) {
   const [conversationId, setConversationId] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const pollRef = useRef(null);
 
   // Cargar mensajes desde Chatwoot
   const loadMessagesFromChatwoot = useCallback(
@@ -26,11 +27,12 @@ export function useChatState(contactId) {
             chatwootId: msg.id,
           }));
 
-          console.log('Loaded messages from Chatwoot:', chatwootMessages);
+          // Mensajes cargados desde Chatwoot (debug opcional)
           return chatwootMessages;
         }
       } catch (err) {
         console.error('Error loading messages from Chatwoot:', err);
+        setError('No se pudieron cargar mensajes');
       }
       return null;
     },
@@ -69,6 +71,59 @@ export function useChatState(contactId) {
     },
     [contactId]
   );
+
+  // Polling de mensajes cuando hay conversación activa
+  useEffect(() => {
+    if (!conversationId) {
+      if (pollRef.current) {
+        clearInterval(pollRef.current);
+        pollRef.current = null;
+      }
+      return undefined;
+    }
+
+    const poll = async () => {
+      try {
+        const result = await chatbotAPI.getMessages(conversationId);
+        if (result.success && Array.isArray(result.messages)) {
+          // Normalizar/convertir formato - FILTRAR: solo user (0) y agent (1), NO sistema (2)
+          const chatwootMessages = result.messages
+            .filter(msg => msg.message_type === 0 || msg.message_type === 1) // Solo user e agente
+            .map((msg) => ({
+              id: msg.id || generateUUID(),
+              content: msg.content,
+              sender: msg.message_type === 0 ? 'user' : 'bot', // Mantener 'bot' para agente
+              timestamp: new Date(msg.created_at * 1000),
+              synced: true,
+              chatwootId: msg.id,
+            }));
+
+          // Comparar por lista de IDs de Chatwoot para detectar cambios reales
+          const currentChatwootIds = messages.map(m => m.chatwootId).filter(Boolean);
+          const newChatwootIds = chatwootMessages.map(m => m.chatwootId);
+          
+          const hasChange = JSON.stringify(currentChatwootIds) !== JSON.stringify(newChatwootIds);
+
+          if (hasChange) {
+            setMessages(chatwootMessages);
+            saveMessagesToStorage(chatwootMessages, conversationId);
+          }
+        }
+      } catch (e) {
+        // No cortar la experiencia; sólo dejar constancia
+        console.warn('Polling messages failed:', e?.message || e);
+      }
+    };
+
+    // Primer fetch inmediato y luego cada 3s (más rápido para mejor UX)
+    poll();
+    pollRef.current = setInterval(poll, 3000);
+
+    return () => {
+      if (pollRef.current) clearInterval(pollRef.current);
+      pollRef.current = null;
+    };
+  }, [conversationId, messages, saveMessagesToStorage]);
 
   // Enviar mensaje del usuario
   const sendMessage = useCallback(
@@ -164,7 +219,7 @@ export function useChatState(contactId) {
         }
       } catch (err) {
         console.error('Error sending message:', err);
-        setError(err.message);
+        setError('Error de red, intenta nuevamente');
       } finally {
         setLoading(false);
       }

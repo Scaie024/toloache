@@ -1,24 +1,26 @@
-import { API, URLS } from '../utils/constants.js';
+// Config constants reserved for future use; none needed at runtime client-side
 
 class ChatwootAPI {
   constructor() {
-    // Detectar si estamos en tunnel o localhost
-    const isDevelopment = window.location.hostname === 'localhost';
-    
+    // Detectar entorno respetando ejecuciones sin window (tests/SSR)
+    const hasWindow = typeof window !== 'undefined' && window.location && window.location.hostname;
+    const isDevelopment = hasWindow ? window.location.hostname === 'localhost' : true;
+
     // Todo apunta a la misma URL
-    // En desarrollo: localhost:3001 (backend proxy)
-    // En producción: inicio.scaie.com.mx (tunnel expone el backend en 3001)
-    if (isDevelopment) {
-      this.baseURL = 'http://localhost:3001/api';
+    // En desarrollo: localhost:3003 (backend directo)
+    // En producción: dominio actual + /api
+    // En tests/SSR (sin window): asumir backend local
+    if (!hasWindow || isDevelopment) {
+      this.baseURL = 'http://localhost:3003/api';
     } else {
       this.baseURL = `${window.location.protocol}//${window.location.host}/api`;
     }
     
-    console.log('Chatwoot API initialized:', { 
-      baseURL: this.baseURL,
-      hostname: window.location.hostname,
-      isDevelopment
-    });
+    // console.debug('Chatwoot API initialized:', { 
+    //   baseURL: this.baseURL,
+    //   hostname: hasWindow ? window.location.hostname : 'no-window',
+    //   isDevelopment
+    // });
   }
 
   /**
@@ -42,7 +44,7 @@ class ChatwootAPI {
       };
 
       const url = `${this.baseURL}/chatwoot/contacts`;
-      console.log('Creating contact:', { url, payload });
+  // console.debug('Creating contact:', { url, payload });
 
       const response = await fetch(url, {
         method: 'POST',
@@ -52,16 +54,16 @@ class ChatwootAPI {
         body: JSON.stringify(payload),
       });
 
-      console.log('Response status:', response.status, response.statusText);
+  // console.debug('Response status:', response.status, response.statusText);
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.error('API Error response:', errorText);
+  // console.error('API Error response:', errorText);
         throw new Error(`Backend Error: ${response.status} ${response.statusText} - ${errorText}`);
       }
 
       const data = await response.json();
-      console.log('Contact created:', data);
+  // console.debug('Contact created:', data);
       
       return {
         success: true,
@@ -69,7 +71,7 @@ class ChatwootAPI {
         data: data.contact,
       };
     } catch (error) {
-      console.error('Error creating/updating contact:', error.message);
+  // console.error('Error creating/updating contact:', error.message);
       return {
         success: false,
         error: error.message,
@@ -135,7 +137,7 @@ class ChatwootAPI {
         data: messageData.data,
       };
     } catch (error) {
-      console.error('Error creating conversation:', error);
+  // console.error('Error creating conversation:', error);
       return {
         success: false,
         error: error.message,
@@ -175,7 +177,7 @@ class ChatwootAPI {
         data: data.data,
       };
     } catch (error) {
-      console.error('Error sending message:', error);
+  // console.error('Error sending message:', error);
       return {
         success: false,
         error: error.message,
@@ -209,7 +211,7 @@ class ChatwootAPI {
         conversations: data.conversations || [],
       };
     } catch (error) {
-      console.error('Error getting conversations:', error);
+  // console.error('Error getting conversations:', error);
       return {
         success: false,
         error: error.message,
@@ -225,7 +227,7 @@ class ChatwootAPI {
   async getMessages(conversationId) {
     try {
       const url = `${this.baseURL}/chatwoot/conversations/${conversationId}/messages`;
-      console.log('Fetching messages from:', url);
+  // console.debug('Fetching messages from:', url);
 
       const response = await fetch(url, {
         method: 'GET',
@@ -240,7 +242,7 @@ class ChatwootAPI {
       }
 
       const data = await response.json();
-      console.log('Messages retrieved:', data.count, 'messages');
+  // console.debug('Messages retrieved:', data.count, 'messages');
 
       return {
         success: true,
@@ -249,7 +251,7 @@ class ChatwootAPI {
         data: data.data,
       };
     } catch (error) {
-      console.error('Error getting messages:', error);
+  // console.error('Error getting messages:', error);
       return {
         success: false,
         error: error.message,

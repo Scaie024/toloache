@@ -50,9 +50,25 @@ main {
 /* Footer */
 .footer {
   background-color: #e4e2dd;
-  border-top: 1px solid #000000;
-  padding: 3rem 2rem;
+  border-top: 2px solid #000000;
+  padding: 3rem 2rem 4rem;
   margin-top: auto;
+}
+
+.brand-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid #000;
+  border-radius: 16px;
+  background: #f3f1eb;
+}
+
+.brand-strip-title {
+  font-size: 0.8rem;
+  letter-spacing: 0.2px;
 }
 
 .footer-about {
@@ -72,15 +88,18 @@ main {
 
 .product-card {
   padding: 1.5rem;
-  border: 1px solid #000000;
-  border-radius: 4px;
+  border: 2px solid #000000;
+  border-radius: 16px;
   text-align: center;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
+  background: #e4e2dd;
+  box-shadow: var(--shadow-sm);
 }
 
 .product-card:hover {
   background-color: #000000;
   color: #e4e2dd;
+  transform: translateY(-2px);
 }
 
 .product-card h4 {
@@ -101,8 +120,9 @@ main {
 .product-card button {
   background-color: #000000;
   color: #e4e2dd;
-  padding: 0.75rem 1.5rem;
-  border-radius: 4px;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  border: 2px solid #000;
   font-weight: 900;
 }
 

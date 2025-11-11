@@ -1,13 +1,123 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
   <head>
+    <!-- Meta: Essentials -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>scAIe - Consultoría Open-Source + IA</title>
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="theme-color" content="#22c55e" />
+    <meta name="description" content="Soluciones de IA empresarial para PyMEs. Optimización de procesos, automatización inteligente y consultoría especializada. Escalados(2), Agente+, Workshop. ROI hasta 280% en 12 meses." />
+    <meta name="keywords" content="consultoría IA México, automatización procesos, IA empresarial, open-source PyME, optimización operativa, Escalados, Agente+, Workshop, Chatwoot, n8n" />
+    <meta name="author" content="scAIe - Consultoría Open-Source + IA" />
+    <meta name="copyright" content="© 2024 scAIe" />
+
+    <!-- Preconnect to external services -->
+    <link rel="preconnect" href="https://chatwoot.scaie.com.mx" />
+    <link rel="preconnect" href="https://cal.com" />
+    <link rel="dns-prefetch" href="https://chatwoot.scaie.com.mx" />
+
+    <!-- Favicon & Apple Icons -->
     <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    
+    <!-- Mobile Optimization -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="scAIe" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://scaie.com.mx" />
+    <meta property="og:title" content="Soluciones de IA Empresarial para PyMEs | scAIe" />
+    <meta property="og:description" content="Optimiza tus procesos con IA. Consultoría especializada, automatización inteligente y herramientas open-source. ROI 280% en 12 meses." />
+    <meta property="og:image" content="https://scaie.com.mx/og-home.png" />
+    <meta property="og:locale" content="es_MX" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@scaie_oficial" />
+    <meta name="twitter:creator" content="@scaie_oficial" />
+    <meta name="twitter:title" content="scAIe - IA Empresarial para PyMEs y Medianas Empresas" />
+    <meta name="twitter:description" content="Automatización de procesos, IA especializada y consultoría open-source. Aumenta productividad hasta 30%, reduce costos 40%. Prueba gratis." />
+    <meta name="twitter:image" content="https://scaie.com.mx/og-home.png" />
+
+    <!-- Canonical (dinámico por página) -->
+    <link rel="canonical" href="https://scaie.com.mx" />
+
+    <!-- Alternate Languages (preparado para i18n) -->
+    <link rel="alternate" hrefLang="es-MX" href="https://scaie.com.mx" />
+    <link rel="alternate" hrefLang="es" href="https://scaie.com.mx" />
+
+    <!-- Robots & SEO -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <link rel="sitemap" href="https://scaie.com.mx/sitemap.xml" />
+
+    <!-- Security Headers -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https: wss:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://chatwoot.scaie.com.mx; frame-ancestors 'self';" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- JSON-LD Structured Data (global) -->
+    <script type="application/ld+json" id="organization-schema">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "scAIe",
+        "url": "https://scaie.com.mx",
+        "logo": "https://scaie.com.mx/logo.svg",
+        "description": "Consultoría open-source + IA para PyMEs y medianas empresas",
+        "foundingDate": "2024",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "Sales",
+          "telephone": "+52-562-504-1732",
+          "url": "https://scaie.com.mx"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/scaie/",
+          "https://twitter.com/scaie_oficial",
+          "https://wa.me/525625041732"
+        ],
+        "areaServed": {
+          "@type": "Country",
+          "name": "Mexico"
+        }
+      }
+    </script>
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" as="font" href="/fonts/archivo.woff2" type="font/woff2" crossorigin />
+
+    <title>scAIe - Consultoría Open-Source + IA para PyMEs</title>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Chatwoot Web Widget -->
+    <script>
+      window.chatwootSettings = {
+        hideMessageBubble: false,
+        position: 'right',
+        locale: 'es',
+        type: 'expanded_bubble',
+        launcherTitle: 'Chatea con scAIe'
+      };
+      (function(d,t) {
+        var BASE_URL = 'https://chatwoot.scaie.com.mx';
+        var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
+        g.src= BASE_URL + '/packs/js/sdk.js';
+        s.parentNode.insertBefore(g,s);
+        g.onload=function(){
+          window.chatwootSDK.run({
+            websiteToken: 'aPXzxB7QAj6XYKCJngrtgebb',
+            baseUrl: BASE_URL
+          });
+        };
+      })(document,'script');
+    </script>
     <script type="module" src="/src/index.jsx"></script>
   </body>
 </html>

@@ -16,16 +16,17 @@
 
 .modal-content {
   background-color: #e4e2dd;
-  padding: 2rem;
-  border-radius: 8px;
-  max-width: 500px;
-  width: 90%;
-  border: 1px solid #000000;
+  padding: 2rem 2.25rem 2.25rem;
+  border-radius: 24px;
+  max-width: 560px;
+  width: 92%;
+  border: 2px solid #000000;
+  box-shadow: var(--shadow-md);
 }
 
 .modal-header {
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid #000000;
+  border-bottom: 2px solid #000000;
   padding-bottom: 1rem;
 }
 
@@ -76,6 +77,8 @@
 .modal-footer button.primary {
   background-color: #000000;
   color: #e4e2dd;
+  border: 2px solid #000;
+  border-radius: 9999px;
 }
 
 .modal-footer button.primary:hover {
@@ -84,8 +87,9 @@
 }
 
 .modal-footer button.secondary {
-  border: 1px solid #000000;
+  border: 2px solid #000000;
   background-color: transparent;
+  border-radius: 9999px;
 }
 
 .modal-footer button.secondary:hover {
@@ -134,6 +138,6 @@
 
   .modal-content {
     max-width: 100%;
-    border-radius: 4px;
+    border-radius: 18px;
   }
 }

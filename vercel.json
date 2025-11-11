@@ -1,0 +1,50 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "env": {
+    "VITE_CHATWOOT_URL": "@vite_chatwoot_url",
+    "VITE_WEBHOOK_URL": "@vite_webhook_url",
+    "VITE_CHATWOOT_API_TOKEN": "@vite_chatwoot_api_token",
+    "VITE_CHATWOOT_ACCOUNT_ID": "@vite_chatwoot_account_id",
+    "VITE_DISCOVERY_FORM_URL": "@vite_discovery_form_url",
+    "VITE_SCHEDULE_15_URL": "@vite_schedule_15_url"
+  },
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/:path*",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -37,3 +37,17 @@ export const LoadingDotsIcon = () => (
     </circle>
   </svg>
 );
+
+// Decorative inline SVGs for pages
+export const ShieldIcon = ({ size = 24 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <path d="M12 2L4 5V11C4 16.52 7.8 21.74 12 23C16.2 21.74 20 16.52 20 11V5L12 2Z" fill="currentColor" opacity="0.1"/>
+    <path d="M12 2L4 5V11C4 16.52 7.8 21.74 12 23C16.2 21.74 20 16.52 20 11V5L12 2Z" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+  </svg>
+);
+
+export const SparkIcon = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <path d="M12 2L13.8 7.2L19 9L13.8 10.8L12 16L10.2 10.8L5 9L10.2 7.2L12 2Z" fill="currentColor"/>
+  </svg>
+);

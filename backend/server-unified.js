@@ -20,10 +20,14 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
 
-// Configuración de Chatwoot
+// Configuración de Chatwoot (sin token por defecto)
 const CHATWOOT_URL = process.env.CHATWOOT_URL || 'https://chatwoot.scaie.com.mx';
-const CHATWOOT_TOKEN = process.env.CHATWOOT_TOKEN || 'eLDcdQegUGSQnHDX3cbBKGEp';
+const CHATWOOT_TOKEN = process.env.CHATWOOT_TOKEN || '';
 const ACCOUNT_ID = process.env.ACCOUNT_ID || '1';
+
+if (!CHATWOOT_TOKEN) {
+  console.warn('[WARN] CHATWOOT_TOKEN is not set. Configure backend/.env to enable Chatwoot API calls.');
+}
 
 const chatwootHeaders = {
   'Content-Type': 'application/json',
