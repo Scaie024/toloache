@@ -215,26 +215,74 @@
 }
 
 /* Responsive */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .gate-overlay {
     padding: 1rem;
   }
 
   .gate-modal {
-    padding: 1.75rem;
+    padding: 1.5rem;
     border-radius: 16px;
+    border-width: 2px;
+  }
+
+  .gate-header {
+    margin-bottom: 1.5rem;
   }
 
   .gate-title {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
   }
 
   .gate-description {
     font-size: 0.9rem;
   }
 
+  .gate-form {
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-label {
+    font-size: 0.8rem;
+  }
+
+  .form-input {
+    padding: 0.9rem 1rem;
+    font-size: 0.9rem;
+  }
+
   .gate-button {
     padding: 1rem 1.5rem;
     font-size: 0.9rem;
+  }
+
+  .checkbox-label {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .gate-overlay {
+    padding: 0.75rem;
+  }
+
+  .gate-modal {
+    padding: 1.25rem;
+    border-radius: 14px;
+  }
+
+  .gate-title {
+    font-size: 1.2rem;
+  }
+
+  .gate-description {
+    font-size: 0.85rem;
+  }
+
+  .gate-button {
+    padding: 0.9rem 1.25rem;
+    font-size: 0.85rem;
   }
 }

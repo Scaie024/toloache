@@ -147,6 +147,24 @@ a {
 @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
 @keyframes slideUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
 
+/* Smooth transitions for buttons and interactive elements */
+button, a, input, select, textarea {
+  transition: all 0.2s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Touch-friendly button feedback */
+@media (hover: none) and (pointer: coarse) {
+  button, a[role="button"], .btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  button:active, a:active, .btn:active {
+    transform: scale(0.98);
+  }
+}
+
 button {
   font-family: 'Archivo', sans-serif;
   cursor: pointer;
