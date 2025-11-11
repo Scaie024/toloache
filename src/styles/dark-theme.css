@@ -1,0 +1,460 @@
+/* ===================================================================
+   DARK THEME - Inversión Completa de Colores
+   =================================================================== */
+
+/* ---- VARIABLES DE TEMA OSCURO ---- */
+.theme-dark {
+  /* Background */
+  --color-bg: #0a0a0a;
+  --color-bg-alt: #1a1a1a;
+  --color-panel: #141414;
+  
+  /* Text */
+  --color-fg: #f5f5f5;
+  --color-fg-secondary: #e0e0e0;
+  --color-fg-muted: #a0a0a0;
+  
+  /* Accents */
+  --color-accent: #22c55e;
+  --color-accent-bright: #4ade80;
+  --color-accent-dim: #16a34a;
+  
+  /* Borders */
+  --color-border: #2a2a2a;
+  --color-border-light: #3a3a3a;
+  
+  /* Alerts */
+  --color-error: #ff6b6b;
+  --color-warning: #ffa500;
+  --color-success: #22c55e;
+  --color-info: #3b82f6;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+  
+  /* Additional */
+  --color-muted: #666666;
+  --color-divider: #2a2a2a;
+}
+
+/* ---- HTML Y BODY EN MODO OSCURO ---- */
+.theme-dark,
+.theme-dark html,
+.theme-dark body {
+  background-color: #0a0a0a;
+  color: #f5f5f5;
+}
+
+/* ---- HEADER EN MODO OSCURO ---- */
+.theme-dark .header-nav {
+  background: var(--color-bg);
+  border-color: var(--color-border);
+}
+
+.theme-dark .logo-link {
+  color: #f5f5f5;
+}
+
+.theme-dark .logo-link:hover {
+  background-color: var(--color-accent);
+  color: #000000;
+}
+
+.theme-dark .nav-link {
+  color: var(--color-fg);
+}
+
+.theme-dark .nav-link:hover,
+.theme-dark .nav-link:focus {
+  color: var(--color-accent);
+  background-color: rgba(34, 197, 94, 0.1);
+}
+
+.theme-dark .nav-link.active {
+  color: var(--color-accent);
+  background-color: rgba(34, 197, 94, 0.15);
+  border-color: var(--color-accent);
+}
+
+.theme-dark .mobile-nav {
+  background: var(--color-panel);
+  border-color: var(--color-border);
+}
+
+.theme-dark .mobile-nav-link {
+  color: var(--color-fg);
+  border-color: var(--color-border);
+}
+
+.theme-dark .mobile-nav-link:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #000000;
+}
+
+/* ---- CHAT CONTAINER EN MODO OSCURO ---- */
+.theme-dark .chat-container {
+  background: var(--color-panel);
+  border-color: var(--color-border);
+  color: var(--color-fg);
+}
+
+.theme-dark .chat-header {
+  background: var(--color-bg-alt);
+  border-color: var(--color-border);
+}
+
+.theme-dark .header-title {
+  color: var(--color-fg);
+}
+
+.theme-dark .header-subtitle {
+  color: var(--color-fg-muted);
+}
+
+.theme-dark .header-user {
+  color: var(--color-accent);
+}
+
+.theme-dark .chat-messages-wrapper {
+  background: var(--color-panel);
+}
+
+.theme-dark .message-bubble {
+  border-color: var(--color-border);
+}
+
+.theme-dark .message-user .message-bubble {
+  background: var(--color-accent);
+  color: #000000;
+}
+
+.theme-dark .message-bot .message-bubble {
+  background: var(--color-bg-alt);
+  color: var(--color-fg);
+  border-color: var(--color-accent);
+}
+
+.theme-dark .message-content {
+  color: inherit;
+}
+
+.theme-dark .loading-bubble {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: var(--color-accent);
+}
+
+.theme-dark .empty-state {
+  color: var(--color-fg);
+}
+
+.theme-dark .empty-title {
+  color: var(--color-fg);
+}
+
+.theme-dark .empty-text {
+  color: var(--color-fg-muted);
+}
+
+.theme-dark .empty-icon svg {
+  fill: var(--color-accent);
+  opacity: 0.3;
+}
+
+/* ---- INPUT AREA EN MODO OSCURO ---- */
+.theme-dark .chat-input-container {
+  background: var(--color-bg-alt);
+  border-color: var(--color-border);
+}
+
+.theme-dark .input-inner {
+  background: var(--color-panel);
+}
+
+.theme-dark .chat-textarea {
+  background: var(--color-bg-alt);
+  color: var(--color-fg);
+  border-color: var(--color-border);
+  caret-color: var(--color-accent);
+}
+
+.theme-dark .chat-textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+  background: var(--color-bg-alt);
+}
+
+.theme-dark .chat-textarea::placeholder {
+  color: var(--color-fg-muted);
+}
+
+.theme-dark .send-btn {
+  color: var(--color-fg);
+  border-color: var(--color-border);
+  background: var(--color-bg-alt);
+  transition: all 0.2s ease;
+}
+
+.theme-dark .send-btn:hover:not(:disabled) {
+  background: var(--color-accent);
+  color: #000000;
+  border-color: var(--color-accent);
+}
+
+.theme-dark .send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.theme-dark .send-btn.wa-btn {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: #000000;
+  border-color: transparent;
+}
+
+.theme-dark .send-btn.wa-btn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.theme-dark .input-hint {
+  color: var(--color-fg-muted);
+  font-size: 0.75rem;
+}
+
+/* ---- CHAT ERROR EN MODO OSCURO ---- */
+.theme-dark .chat-error {
+  background: rgba(255, 107, 107, 0.15);
+  border-color: #ff6b6b;
+  color: #ff6b6b;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.theme-dark .chat-error p {
+  color: #ff6b6b;
+  margin: 0;
+}
+
+/* ---- GATE MODAL EN MODO OSCURO ---- */
+.theme-dark .gate-modal {
+  background: var(--color-panel);
+  border-color: var(--color-border);
+}
+
+.theme-dark .modal-overlay {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.theme-dark .modal-content {
+  background: var(--color-bg);
+  border-color: var(--color-border);
+}
+
+.theme-dark .modal-title {
+  color: var(--color-fg);
+}
+
+.theme-dark .modal-subtitle {
+  color: var(--color-fg-muted);
+}
+
+.theme-dark .form-group {
+  color: var(--color-fg);
+}
+
+.theme-dark .form-label {
+  color: var(--color-fg);
+}
+
+.theme-dark .form-input,
+.theme-dark input[type="text"],
+.theme-dark input[type="email"],
+.theme-dark input[type="tel"] {
+  background: var(--color-bg-alt);
+  color: var(--color-fg);
+  border-color: var(--color-border);
+  caret-color: var(--color-accent);
+}
+
+.theme-dark .form-input:focus,
+.theme-dark input[type="text"]:focus,
+.theme-dark input[type="email"]:focus,
+.theme-dark input[type="tel"]:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+}
+
+.theme-dark .form-input::placeholder,
+.theme-dark input::placeholder {
+  color: var(--color-fg-muted);
+}
+
+.theme-dark .checkbox-label {
+  color: var(--color-fg);
+}
+
+.theme-dark .checkbox-input:checked + .checkbox-label::before {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.theme-dark .form-error {
+  color: #ff6b6b;
+}
+
+.theme-dark .btn-primary,
+.theme-dark button[type="submit"] {
+  background: var(--color-accent);
+  color: #000000;
+  border-color: var(--color-accent);
+}
+
+.theme-dark .btn-primary:hover,
+.theme-dark button[type="submit"]:hover {
+  background: var(--color-accent-bright);
+  border-color: var(--color-accent-bright);
+  opacity: 0.9;
+}
+
+.theme-dark .btn-secondary {
+  background: var(--color-bg-alt);
+  color: var(--color-fg);
+  border-color: var(--color-border);
+}
+
+.theme-dark .btn-secondary:hover {
+  background: var(--color-border);
+  border-color: var(--color-accent);
+}
+
+/* ---- BUTTONS EN GENERAL EN MODO OSCURO ---- */
+.theme-dark button {
+  color: var(--color-fg);
+  background: var(--color-bg-alt);
+  border-color: var(--color-border);
+}
+
+.theme-dark button:hover:not(:disabled) {
+  background: var(--color-border);
+  border-color: var(--color-accent);
+}
+
+.theme-dark button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- LINKS EN MODO OSCURO ---- */
+.theme-dark a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.theme-dark a:hover {
+  color: var(--color-accent-bright);
+  text-decoration: underline;
+}
+
+.theme-dark a:visited {
+  color: var(--color-accent-dim);
+}
+
+/* ---- TEXT Y CONTENT EN MODO OSCURO ---- */
+.theme-dark h1,
+.theme-dark h2,
+.theme-dark h3,
+.theme-dark h4,
+.theme-dark h5,
+.theme-dark h6 {
+  color: var(--color-fg);
+}
+
+.theme-dark p,
+.theme-dark span,
+.theme-dark li {
+  color: var(--color-fg);
+}
+
+.theme-dark .muted {
+  color: var(--color-fg-muted);
+}
+
+/* ---- SCROLLBAR EN MODO OSCURO ---- */
+.theme-dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.theme-dark ::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+.theme-dark ::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 5px;
+}
+
+.theme-dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* ---- SELECCIÓN DE TEXTO EN MODO OSCURO ---- */
+.theme-dark ::selection {
+  background: var(--color-accent);
+  color: #000000;
+}
+
+.theme-dark ::-moz-selection {
+  background: var(--color-accent);
+  color: #000000;
+}
+
+/* ---- FOCUS RING EN MODO OSCURO ---- */
+.theme-dark :where(button, a, input, textarea, [role="button"]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---- TRANSICIONES SUAVES ---- */
+.theme-dark * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ---- PRESETS Y UTILIDADES ---- */
+.theme-dark .bg-primary {
+  background: var(--color-accent);
+  color: #000000;
+}
+
+.theme-dark .bg-secondary {
+  background: var(--color-bg-alt);
+  color: var(--color-fg);
+}
+
+.theme-dark .text-primary {
+  color: var(--color-accent);
+}
+
+.theme-dark .text-secondary {
+  color: var(--color-fg-muted);
+}
+
+.theme-dark .border {
+  border-color: var(--color-border);
+}
+
+.theme-dark .shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-dark .shadow-md {
+  box-shadow: var(--shadow-md);
+}
+
+.theme-dark .shadow-lg {
+  box-shadow: var(--shadow-lg);
+}

@@ -11,6 +11,8 @@ import './styles/layout.css';
 import './styles/components.css';
 import './styles/responsive-fixes.css';
 import './styles/breakpoints-advanced.css';
+import './styles/dark-theme.css';
+import './styles/theme-toggle.css';
 
 function App() {
   return (
