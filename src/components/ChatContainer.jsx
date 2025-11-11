@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { TEXTS } from '../utils/constants.js';
-import { SendIcon, LoadingDotsIcon, SparkIcon } from './Icons.jsx';
+import { SendIcon, LoadingDotsIcon } from './Icons.jsx';
 import '../styles/ChatContainer.css';
 
 export default function ChatContainer({
@@ -13,7 +12,7 @@ export default function ChatContainer({
   onSendMessage,
   onChipClick,
   userName,
-  showPersistentChips = true,
+  showPersistentChips = false,
 }) {
   const [input, setInput] = useState('');
   const messagesEndRef = useRef(null);
@@ -98,29 +97,7 @@ export default function ChatContainer({
         )}
       </div>
 
-      {/* Chips persistentes */}
-      {showPersistentChips && (
-        <div className="chips-container chips-sticky">
-          <div className="chips-inner">
-            <p className="chips-label">OPCIONES RÁPIDAS</p>
-            <div className="chips-grid">
-              {TEXTS.home.chips.map((chip, i) => (
-                <button
-                  key={i}
-                  className="chip-button"
-                  onClick={() => onChipClick(chip.action)}
-                  type="button"
-                  aria-label={chip.label}
-                >
-                  <span className="chip-text" style={{display:'inline-flex', alignItems:'center', gap:6}}>
-                    <SparkIcon size={14} /> {chip.label}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Chips persistentes - ELIMINADO */}
 
       {/* Input Area */}
       <div className="chat-input-container" aria-label="Enviar mensaje">

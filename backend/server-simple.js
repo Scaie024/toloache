@@ -81,10 +81,28 @@ app.post('/api/chatwoot/contacts', async (req, res) => {
       return res.status(400).json({ error: 'Name is required' });
     }
 
+    // Si email viene vacío o con formato de teléfono, generar email sintético
+    let finalEmail = email?.trim();
+    let actualPhone = null;
+
+    if (!finalEmail) {
+      // Generar email sintético basado en el nombre
+      const namePart = name.toLowerCase().replace(/\s+/g, '_').substring(0, 15);
+      const timestamp = Date.now();
+      finalEmail = `user_${namePart}_${timestamp}@scaie.local`;
+    } else if (finalEmail.match(/^\+?[\d\s\-()]+$/) && !finalEmail.includes('@')) {
+      // Es un teléfono, no un email
+      actualPhone = finalEmail;
+      const namePart = name.toLowerCase().replace(/\s+/g, '_').substring(0, 15);
+      const timestamp = Date.now();
+      finalEmail = `phone_${namePart}_${timestamp}@scaie.local`;
+    }
+
     const payload = {
       name: name.trim(),
-      ...(email && { email: email.trim() }),
+      email: finalEmail,
       custom_attributes: {
+        ...((actualPhone) && { phone_number: actualPhone }),
         source: 'SCAIE Web',
         createdAt: new Date().toISOString(),
       },

@@ -26,15 +26,15 @@ class ChatwootAPI {
   /**
    * Crear o actualizar contacto en Chatwoot
    * @param {string} name - Nombre del contacto
-   * @param {string} email - Email del contacto (opcional)
+   * @param {string} contact - Email o teléfono del contacto (opcional)
    * @param {object} customAttributes - Atributos personalizados
    * @returns {Promise<object>} Respuesta de Chatwoot con ID de contacto
    */
-  async createOrUpdateContact(name, email = '', customAttributes = {}) {
+  async createOrUpdateContact(name, contact = '', customAttributes = {}) {
     try {
       const payload = {
         name: name.trim(),
-        ...(email && { email: email.trim() }),
+        ...(contact && { email: contact.trim() }),
         custom_attributes: {
           ...customAttributes,
           source: 'SCAIE Web',

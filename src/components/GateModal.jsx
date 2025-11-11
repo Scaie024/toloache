@@ -6,8 +6,8 @@ export default function GateModal({
   isOpen,
   name,
   setName,
-  email,
-  setEmail,
+  phone,
+  setPhone,
   acceptPrivacy,
   setAcceptPrivacy,
   loading,
@@ -33,13 +33,13 @@ export default function GateModal({
 
         <form className="gate-form" onSubmit={(e) => { e.preventDefault(); onActivate(); }}>
           <div className="form-group">
-            <label htmlFor="name" className="form-label">Nombre o alias</label>
+            <label htmlFor="name" className="form-label">Nombre o alias *</label>
             <input
               id="name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder={TEXTS.home.gate.placeholder}
+              placeholder="Tu nombre"
               className="form-input"
               disabled={loading}
               required
@@ -47,13 +47,13 @@ export default function GateModal({
           </div>
 
           <div className="form-group">
-            <label htmlFor="email" className="form-label">Email (opcional)</label>
+            <label htmlFor="phone" className="form-label">Número telefónico (opcional)</label>
             <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="tu@email.com"
+              id="phone"
+              type="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="+52 12345678"
               className="form-input"
               disabled={loading}
             />

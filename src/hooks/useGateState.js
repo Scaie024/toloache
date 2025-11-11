@@ -3,13 +3,15 @@ import chatbotAPI from '../services/chatwootAPI.js';
 import { sanitizeInput } from '../utils/helpers.js';
 
 export function useGateState() {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false); // Iniciar cerrado, se abre solo cuando se intenta enviar mensaje
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [acceptPrivacy, setAcceptPrivacy] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [contactId, setContactId] = useState(null);
+
+  console.log('[GATESTATE] Current state:', { isOpen, contactId, loading, error });
 
   // Validar nombre (requerido)
   const validateForm = useCallback(() => {
@@ -35,10 +37,10 @@ export function useGateState() {
 
     try {
       const cleanName = sanitizeInput(name);
-      const cleanEmail = sanitizeInput(email);
+      const cleanPhone = sanitizeInput(phone);
 
-      // Crear contacto en Chatwoot
-      const result = await chatbotAPI.createOrUpdateContact(cleanName, cleanEmail, {
+      // Crear contacto en Chatwoot con nombre y teléfono
+      const result = await chatbotAPI.createOrUpdateContact(cleanName, cleanPhone, {
         acceptedPrivacy: true,
         activatedAt: new Date().toISOString(),
       });
@@ -53,7 +55,7 @@ export function useGateState() {
           JSON.stringify({
             contactId: result.contactId,
             name: cleanName,
-            email: cleanEmail,
+            phone: cleanPhone,
             activatedAt: new Date().toISOString(),
           })
         );
@@ -64,7 +66,7 @@ export function useGateState() {
             window.$chatwoot.setUser({
               identifier: `scaie-${result.contactId}`,
               name: cleanName,
-              email: cleanEmail || undefined,
+              phoneNumber: cleanPhone || undefined,
             });
             window.$chatwoot.setCustomAttributes({
               acceptedPrivacy: true,
@@ -84,7 +86,7 @@ export function useGateState() {
     } finally {
       setLoading(false);
     }
-  }, [name, email, validateForm]);
+  }, [name, phone, validateForm]);
 
   // Cargar contacto de localStorage si existe
   const loadExistingContact = useCallback(() => {
@@ -94,7 +96,7 @@ export function useGateState() {
         const data = JSON.parse(stored);
         setContactId(data.contactId);
         setName(data.name);
-        setEmail(data.email || '');
+        setPhone(data.phone || '');
         setIsOpen(false);
 
         // Re-hidratar datos en widget si existe
@@ -103,7 +105,7 @@ export function useGateState() {
             window.$chatwoot.setUser({
               identifier: `scaie-${data.contactId}`,
               name: data.name,
-              email: data.email || undefined,
+              phoneNumber: data.phone || undefined,
             });
             window.$chatwoot.setCustomAttributes({
               restoredSession: true,
@@ -123,7 +125,7 @@ export function useGateState() {
   const resetGate = useCallback(() => {
     setIsOpen(true);
     setName('');
-    setEmail('');
+    setPhone('');
     setAcceptPrivacy(false);
     setError(null);
     setContactId(null);
@@ -134,8 +136,8 @@ export function useGateState() {
     isOpen,
     name,
     setName,
-    email,
-    setEmail,
+    phone,
+    setPhone,
     acceptPrivacy,
     setAcceptPrivacy,
     loading,

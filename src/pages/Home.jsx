@@ -16,35 +16,60 @@ export function Home() {
   const [legalesOpen, setLegalesOpen] = React.useState(false);
   const [instructionsOpen, setInstructionsOpen] = React.useState(false);
 
+  console.log('[HOME_INIT] Gate state:', { isOpen: gate.isOpen, contactId: gate.contactId });
+
   useEffect(() => {
+    console.log('[HOME_EFFECT1_START] Beginning load existing contact');
     gate.loadExistingContact();
-    if (!gate.contactId) gate.setIsOpen(false);
+    console.log('[HOME_EFFECT1_END] After load - contactId:', gate.contactId, 'isOpen:', gate.isOpen);
+    // NO cerrar el modal aquí - déjalo que maneje su propio estado
   }, [gate]);
 
   useEffect(() => {
-    if (!gate.contactId) return;
+    if (!gate.contactId) {
+      console.log('[HOME] No contactId yet');
+      return;
+    }
+    console.log('[HOME] ContactId:', gate.contactId, 'ConversationId:', chat.conversationId);
     chat.loadMessagesFromStorage();
     if (chat.conversationId) {
-      chat.loadMessagesFromChatwoot(chat.conversationId);
+      console.log('[HOME] Loading messages from Chatwoot for conversation:', chat.conversationId);
+      // loadMessagesFromChatwoot retorna los mensajes pero no los actualiza en state
+      // Simplemente accionamos el polling al actualizar el conversationId
+      // El polling se iniciará automáticamente en useChatState.js
     } else if (chat.messages.length === 0) {
+      console.log('[HOME] No conversation yet, showing welcome message');
       setTimeout(() => {
         chat.addBotMessage('Buenos días. Soy scAI, tu asistente de optimización empresarial.\n¿Cuál es tu desafío operativo?');
       }, 500);
     }
-  }, [gate.contactId, chat.conversationId, chat, gate.name]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gate.contactId]);
 
   const handleChipClick = (action) => {
     const response = generateChatbotResponse(action);
     chat.addBotMessage(response.message, response.metadata);
   };
 
-  const handleSendMessage = (messageText) => {
+  const handleSendMessage = async (text) => {
+    // Si no hay contacto, mostrar el gate modal antes de enviar
     if (!gate.contactId) {
+      console.log('[HOME] No contactId yet, opening gate modal');
       gate.setIsOpen(true);
       return;
     }
-    chat.sendMessage(messageText);
+    
+    console.log('[HOME] handleSendMessage called with:', text);
+    await chat.sendMessage(text);
+    console.log('[HOME] After sendMessage - conversationId:', chat.conversationId, 'messages:', chat.messages.length);
   };
+
+  console.log('[HOME_RENDER] Rendering with:', {
+    contactId: gate.contactId,
+    conversationId: chat.conversationId,
+    messagesCount: chat.messages.length,
+    messages: chat.messages.map(m => ({ id: m.id, content: m.content.substring(0, 50), sender: m.sender }))
+  });
 
   const handleLogoClick = () => {
     gate.resetGate();
@@ -58,11 +83,11 @@ export function Home() {
       <Header onLogoClick={handleLogoClick} onLegalesClick={() => setLegalesOpen(true)} />
 
       <GateModal
-        isOpen={gate.isOpen}
+        isOpen={gate.isOpen && !gate.contactId}
         name={gate.name}
         setName={gate.setName}
-        email={gate.email}
-        setEmail={gate.setEmail}
+        phone={gate.phone}
+        setPhone={gate.setPhone}
         acceptPrivacy={gate.acceptPrivacy}
         setAcceptPrivacy={gate.setAcceptPrivacy}
         loading={gate.loading}
