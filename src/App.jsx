@@ -9,6 +9,8 @@ import ErrorBoundary from './components/ErrorBoundary.jsx';
 import './styles/globals.css';
 import './styles/layout.css';
 import './styles/components.css';
+import './styles/responsive-fixes.css';
+import './styles/breakpoints-advanced.css';
 
 function App() {
   return (

@@ -1,0 +1,428 @@
+/* 
+  Responsive Fixes - Correcciones de adaptabilidad en todos los dispositivos
+  Este archivo contiene media queries avanzadas para garantizar experiencia perfecta
+  en todos los tamaños de pantalla
+*/
+
+/* ===== BODY Y ROOT ===== */
+html, body {
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+* {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+/* ===== MEDIA QUERIES AMPLIADAS ===== */
+
+/* Ultra-Wide (> 1440px) */
+@media (min-width: 1440px) {
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  section {
+    max-width: 100%;
+  }
+}
+
+/* Desktop Large (1024px - 1439px) */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  main {
+    padding: 2.5rem 1.5rem;
+  }
+  
+  section {
+    padding: 3rem 1.5rem;
+  }
+}
+
+/* Tablet Landscape (912px - 1023px) */
+@media (min-width: 912px) and (max-width: 1023px) {
+  main {
+    padding: 2rem 1.25rem;
+  }
+  
+  h2 {
+    font-size: 2.2rem;
+  }
+  
+  section {
+    padding: 2.5rem 1.25rem;
+  }
+  
+  .chat-container {
+    max-height: 550px !important;
+  }
+}
+
+/* Tablet Portrait (768px - 911px) */
+@media (min-width: 768px) and (max-width: 911px) {
+  main {
+    padding: 1.75rem 1rem;
+    margin-top: 70px;
+  }
+  
+  h2 {
+    font-size: 2rem;
+  }
+  
+  h3 {
+    font-size: 1.3rem;
+  }
+  
+  section {
+    padding: 2.25rem 1.25rem !important;
+  }
+  
+  .chat-container {
+    max-height: 500px !important;
+    width: calc(100% - 20px) !important;
+    margin: 10px auto !important;
+  }
+}
+
+/* Large Mobile (600px - 767px) */
+@media (min-width: 600px) and (max-width: 767px) {
+  html {
+    font-size: 15px;
+  }
+  
+  main {
+    padding: 1.5rem 1rem;
+    margin-top: 65px;
+  }
+  
+  h2 {
+    font-size: 1.7rem;
+  }
+  
+  h3 {
+    font-size: 1.2rem;
+  }
+  
+  p {
+    font-size: 0.9rem;
+  }
+  
+  section {
+    padding: 1.75rem 1rem !important;
+  }
+  
+  .chat-container {
+    max-height: 470px !important;
+    width: calc(100% - 16px) !important;
+    margin: 8px auto !important;
+  }
+}
+
+/* Regular Mobile (480px - 599px) */
+@media (min-width: 480px) and (max-width: 599px) {
+  html {
+    font-size: 14px;
+  }
+  
+  main {
+    padding: 1.25rem 0.75rem;
+    margin-top: 65px;
+  }
+  
+  h1 {
+    font-size: 1.75rem;
+  }
+  
+  h2 {
+    font-size: 1.55rem;
+  }
+  
+  h3 {
+    font-size: 1.1rem;
+  }
+  
+  p {
+    font-size: 0.85rem;
+  }
+  
+  section {
+    padding: 1.5rem 0.75rem !important;
+  }
+  
+  .chat-container {
+    max-height: 450px !important;
+    width: calc(100% - 12px) !important;
+    margin: 6px auto !important;
+  }
+}
+
+/* Small Mobile (360px - 479px) */
+@media (max-width: 479px) {
+  html {
+    font-size: 13px;
+  }
+  
+  body {
+    padding: 0;
+    margin: 0;
+  }
+  
+  main {
+    padding: 1rem 0.5rem;
+    margin-top: 60px;
+  }
+  
+  h1 {
+    font-size: 1.6rem;
+  }
+  
+  h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem !important;
+  }
+  
+  h3 {
+    font-size: 1rem;
+    margin-bottom: 0.8rem !important;
+  }
+  
+  p {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  
+  section {
+    padding: 1.25rem 0.5rem !important;
+    margin: 0;
+  }
+  
+  .chat-container {
+    max-height: 420px !important;
+    width: calc(100% - 8px) !important;
+    margin: 4px auto !important;
+    border-radius: 8px;
+  }
+}
+
+/* ===== OVERFLOW PREVENTION ===== */
+
+/* Prevenir scroll horizontal en todos los dispositivos */
+body, html, main, section {
+  overflow-x: hidden;
+}
+
+/* Asegurar que los contenedores no rompan el layout */
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===== SPACING FIXES ===== */
+
+/* Garantizar que no hay márgenes/paddings que causen overflow */
+* {
+  max-width: 100%;
+}
+
+div, section, article, aside {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* ===== TYPOGRAPHY FIXES ===== */
+
+/* Asegurar que los textos no rompan el layout */
+h1, h2, h3, h4, h5, h6 {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  margin-top: 0;
+}
+
+p {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  margin-top: 0;
+}
+
+/* ===== INPUT FIXES ===== */
+
+/* Inputs sin zoom automático en iOS */
+input, textarea, select {
+  font-size: 16px;
+  padding: 0.75rem;
+  border: 2px solid #000000;
+  border-radius: 12px;
+}
+
+/* ===== BUTTON FIXES ===== */
+
+button, a[role="button"], .btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.75rem 1rem;
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* ===== FLEX FIXES ===== */
+
+/* Asegurar que flex containers no causen overflow */
+[style*="display: flex"],
+[style*="display:flex"] {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* ===== GRID FIXES ===== */
+
+/* Asegurar que grid containers sean responsivos */
+[style*="display: grid"],
+[style*="display:grid"] {
+  min-width: 0;
+  grid-auto-flow: dense;
+}
+
+/* ===== MODAL FIXES ===== */
+
+.modal-overlay, .gate-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-content, .gate-modal {
+  max-width: 100%;
+  margin: auto;
+  width: 95vw;
+  max-width: 500px;
+}
+
+/* ===== CHAT FIXES ===== */
+
+.chat-container {
+  width: calc(100% - 16px) !important;
+  max-width: 100% !important;
+  overflow: hidden;
+  margin: 8px auto !important;
+  padding: 0 !important;
+  border-radius: 12px;
+}
+
+.chat-messages-wrapper {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  word-break: break-word;
+}
+
+.message-bubble {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* ===== CARD FIXES ===== */
+
+/* Asegurar que las tarjetas no causen overflow */
+[style*="border-radius"],
+.card {
+  overflow: hidden;
+  word-wrap: break-word;
+}
+
+/* ===== HEADER FIXES ===== */
+
+.header {
+  width: 100%;
+  overflow-x: hidden;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  width: 100%;
+  padding: 0.75rem;
+  overflow-x: hidden;
+}
+
+/* ===== SAFE AREAS ===== */
+
+/* Soporte para notches y safe areas */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+    padding-top: max(0px, env(safe-area-inset-top));
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+}
+
+/* ===== LANDSCAPE FIXES ===== */
+
+@media (orientation: landscape) and (max-height: 600px) {
+  main {
+    margin-top: 60px;
+    padding: 0.75rem;
+  }
+  
+  .chat-container {
+    max-height: 380px !important;
+  }
+  
+  h2 {
+    margin-bottom: 0.4rem;
+    font-size: 1.4rem;
+  }
+}
+
+/* ===== PRINT FIXES ===== */
+
+@media print {
+  body {
+    background: white;
+  }
+  
+  .no-print {
+    display: none;
+  }
+}
+
+/* ===== ACCESSIBILITY IMPROVEMENTS ===== */
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: more) {
+  * {
+    border-width: 2px;
+  }
+  
+  button, a {
+    text-decoration: underline;
+  }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  /* Será manejado por tema explícito si existe */
+}

@@ -95,7 +95,7 @@ export function Home() {
         onActivate={gate.activateChat}
       />
 
-      <main role="main" style={{ width: '100%', margin: '0 auto', background: '#e4e2dd' }}>
+      <main role="main" style={{ width: '100%', maxWidth: '100%', margin: '0 auto', background: '#e4e2dd', overflow: 'hidden' }}>
         <h1 style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden' }}>scAIe - Consultoría Open-Source + IA para PyMEs</h1>
 
         {/* SECCIÓN TÍTULO */}
@@ -168,26 +168,26 @@ export function Home() {
         )}
 
         {/* SECCIÓN: SOBRE scAIe + 3 TARJETAS */}
-        <section style={{ background: '#e4e2dd', padding: isMobile ? '2.5rem 1rem' : '10rem 2rem', textAlign: 'center' }}>
-          <h2 style={{ fontSize: isMobile ? '1.75rem' : '3rem', fontWeight: '900', marginBottom: '0.4rem', color: '#000000', fontFamily: "'Archivo Black', 'Archivo', sans-serif" }}>SOBRE scAIe</h2>
-          <p style={{ maxWidth: '900px', margin: '0 auto 1.5rem', fontSize: isMobile ? '0.85rem' : '1rem', lineHeight: '1.6', color: '#000000' }}>
+        <section style={{ background: '#e4e2dd', padding: isMobile ? '2rem 1rem' : '10rem 2rem', textAlign: 'center', overflow: 'hidden' }}>
+          <h2 style={{ fontSize: isMobile ? '1.6rem' : '3rem', fontWeight: '900', marginBottom: '0.4rem', color: '#000000', fontFamily: "'Archivo Black', 'Archivo', sans-serif", lineHeight: '1.1' }}>SOBRE scAIe</h2>
+          <p style={{ maxWidth: '900px', margin: '0 auto 1.5rem', fontSize: isMobile ? '0.8rem' : '1rem', lineHeight: '1.6', color: '#000000', padding: isMobile ? '0 0.5rem' : '0' }}>
             Desarrollamos la metodología <strong>OPT</strong> (Optimización, Procesos, Transformación), que convierte operaciones manuales complejas en sistemas automatizados escalables usando tecnología open-source especializada.
           </p>
-          <p style={{ maxWidth: '900px', margin: '0 auto 1.2rem', fontSize: isMobile ? '0.8rem' : '1.1rem', lineHeight: '1.6', color: '#000000' }}>
+          <p style={{ maxWidth: '900px', margin: '0 auto 1.2rem', fontSize: isMobile ? '0.75rem' : '1.1rem', lineHeight: '1.6', color: '#000000', padding: isMobile ? '0 0.5rem' : '0' }}>
             Transformamos tecnología open-source en soluciones empresariales robustas, eliminando complejidad técnica para generar valor operacional inmediato. Empresas medianas que enfrentaban pérdidas por ineficiencia operativa ahora cuentan con procesos automatizados, IA especializada y dashboards de control real que optimizan productividad y reducen costos.
           </p>
-          <p style={{ maxWidth: '900px', margin: '0 auto 2.5rem', fontSize: isMobile ? '0.85rem' : '1.1rem', fontWeight: '900', color: '#000000' }}>
+          <p style={{ maxWidth: '900px', margin: '0 auto 2rem', fontSize: isMobile ? '0.8rem' : '1.1rem', fontWeight: '900', color: '#000000', lineHeight: '1.4' }}>
             -40% tiempos muertos · +30% productividad operacional · ROI promedio 280% en 12 meses
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: isMobile ? '1.5rem' : '2rem', maxWidth: '1400px', margin: '0 auto' }}>
-            <div style={{ background: '#ffffff', border: '2px solid #000000', borderRadius: '44px', padding: isMobile ? '1.5rem 1.25rem' : '2.5rem 2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: isMobile ? '1.25rem' : '2rem', maxWidth: isMobile ? '100%' : '1400px', margin: '0 auto', padding: isMobile ? '0 0.5rem' : '0' }}>
+            <div style={{ background: '#ffffff', border: '2px solid #000000', borderRadius: '44px', padding: isMobile ? '1.25rem 1rem' : '2.5rem 2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left', overflow: 'hidden' }}>
               <div>
-                <h3 style={{ fontSize: isMobile ? '1.15rem' : '1.4rem', fontWeight: '900', margin: '0 0 0.75rem', color: '#000000', fontFamily: "'Archivo Black', 'Archivo', sans-serif" }}>Escalados(2)</h3>
-                <p style={{ fontSize: isMobile ? '0.85rem' : '0.95rem', margin: '0 0 0.6rem', color: '#000000', lineHeight: '1.5', fontWeight: '700' }}>Rediseño integral de procesos críticos en 12 meses</p>
-                <p style={{ fontSize: isMobile ? '0.8rem' : '0.9rem', margin: '0 0 0.8rem', color: '#333333', lineHeight: '1.4' }}>Identificamos ineficiencias, automatizamos workflows y escalamos operaciones con tecnología open-source robusta. Procesos complejos se vuelven simples, medibles y rentables.</p>
-                <p style={{ fontSize: isMobile ? '0.75rem' : '0.85rem', fontWeight: '700', margin: '0 0 0.4rem', color: '#666666' }}>IDEAL PARA: Empresas medianas con operaciones confusas</p>
-                <p style={{ fontSize: isMobile ? '0.85rem' : '0.95rem', fontWeight: '900', margin: 0, color: '#000000' }}>-40% retrabajos · +30% eficiencia · ROI &gt;250%</p>
+                <h3 style={{ fontSize: isMobile ? '1.05rem' : '1.4rem', fontWeight: '900', margin: '0 0 0.6rem', color: '#000000', fontFamily: "'Archivo Black', 'Archivo', sans-serif" }}>Escalados(2)</h3>
+                <p style={{ fontSize: isMobile ? '0.75rem' : '0.95rem', margin: '0 0 0.5rem', color: '#000000', lineHeight: '1.5', fontWeight: '700' }}>Rediseño integral de procesos críticos en 12 meses</p>
+                <p style={{ fontSize: isMobile ? '0.7rem' : '0.9rem', margin: '0 0 0.6rem', color: '#333333', lineHeight: '1.4' }}>Identificamos ineficiencias, automatizamos workflows y escalamos operaciones con tecnología open-source robusta. Procesos complejos se vuelven simples, medibles y rentables.</p>
+                <p style={{ fontSize: isMobile ? '0.65rem' : '0.85rem', fontWeight: '700', margin: '0 0 0.3rem', color: '#666666' }}>IDEAL PARA: Empresas medianas con operaciones confusas</p>
+                <p style={{ fontSize: isMobile ? '0.75rem' : '0.95rem', fontWeight: '900', margin: 0, color: '#000000' }}>-40% retrabajos · +30% eficiencia · ROI &gt;250%</p>
               </div>
               <a href={`https://wa.me/525625041732?text=${encodeURIComponent('Requiero información sobre Escalados(2) para optimizar mi proceso de ___')}`} target="_blank" rel="noopener noreferrer" style={{ padding: isMobile ? '0.8rem 1.25rem' : '0.9rem 1.5rem', background: '#000000', color: '#e4e2dd', border: 'none', borderRadius: '20px', fontWeight: '900', fontSize: isMobile ? '0.8rem' : '0.9rem', cursor: 'pointer', textDecoration: 'none', textAlign: 'center', transition: 'all 0.3s ease', marginTop: isMobile ? '0.75rem' : '1rem' }} onMouseEnter={(e) => { e.target.style.background = '#25D366'; e.target.style.color = '#000000'; }} onMouseLeave={(e) => { e.target.style.background = '#000000'; e.target.style.color = '#e4e2dd'; }}>Solicitar información sobre Escalados(2)</a>
             </div>
