@@ -69,6 +69,8 @@
   padding: 1.2rem 1.5rem;
   gap: 0.8rem;
   background: #0f0f0f;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .chat-messages-wrapper::-webkit-scrollbar {

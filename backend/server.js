@@ -2,8 +2,13 @@ import express from 'express';
 import cors from 'cors';
 import fetch from 'node-fetch';
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3003;
@@ -11,6 +16,9 @@ const PORT = process.env.PORT || 3003;
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Servir archivos estáticos desde dist (frontend construido)
+app.use(express.static(path.join(__dirname, '../dist')));
 
 // Configuración de Chatwoot (sin valores sensibles por defecto)
 const CHATWOOT_URL = process.env.CHATWOOT_URL || 'https://chatwoot.scaie.com.mx';
@@ -231,8 +239,15 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', timestamp: new Date().toISOString() });
 });
 
+// Servir index.html para rutas que no son API (SPA routing)
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../dist/index.html'));
+});
+
 // Error handling
-app.use((err, req, res, next) => {
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, _next) => {
+  // eslint-disable-next-line no-console
   console.error('Server error:', err);
   res.status(500).json({
     error: 'Internal Server Error',
@@ -241,8 +256,12 @@ app.use((err, req, res, next) => {
 });
 
 // Start server
+// eslint-disable-next-line no-console
 app.listen(PORT, () => {
+  // eslint-disable-next-line no-console
   console.log(`SCAIE Backend proxy running on http://localhost:${PORT}`);
+  // eslint-disable-next-line no-console
   console.log(`Chatwoot URL: ${CHATWOOT_URL}`);
+  // eslint-disable-next-line no-console
   console.log(`Account ID: ${ACCOUNT_ID}`);
 });

@@ -100,9 +100,9 @@ export function Home() {
 
         {/* SECCIÓN TÍTULO */}
         <section style={{ background: '#e4e2dd', padding: isMobile ? '1.5rem 1rem 1.2rem' : '4rem 2rem 3rem', textAlign: 'center', borderBottom: '1px solid #000000' }}>
-          <h2 style={{ fontSize: isMobile ? '1.6rem' : '2.8rem', fontWeight: '900', margin: '0 0 0.8rem', color: '#000000', lineHeight: '1.2', letterSpacing: '-0.5px' }}>Soluciones de IA empresarial para tu operación</h2>
+          <h2 style={{ fontSize: isMobile ? '1.6rem' : '2.8rem', fontWeight: '900', margin: '0 0 0.8rem', color: '#000000', lineHeight: '1.2', letterSpacing: '-0.5px' }}>Optimiza tu operación</h2>
           <p style={{ fontSize: isMobile ? '0.85rem' : '1.1rem', color: '#000000', maxWidth: '900px', margin: '0 auto', lineHeight: '1.6' }}>
-            Optimización de procesos, automatización inteligente y consultoría especializada para PyMEs y medianas empresas.
+            Conversemos sobre cómo mejorar tus procesos, reducir lo innecesario y automatizar lo que consume tiempo. Soluciones diseñadas para crecer sin complejidad.
           </p>
         </section>
 
@@ -171,13 +171,13 @@ export function Home() {
         <section style={{ background: '#e4e2dd', padding: isMobile ? '2rem 1rem' : '10rem 2rem', textAlign: 'center', overflow: 'hidden' }}>
           <h2 style={{ fontSize: isMobile ? '1.6rem' : '3rem', fontWeight: '900', marginBottom: '0.4rem', color: '#000000', fontFamily: "'Archivo Black', 'Archivo', sans-serif", lineHeight: '1.1' }}>SOBRE scAIe</h2>
           <p style={{ maxWidth: '900px', margin: '0 auto 1.5rem', fontSize: isMobile ? '0.8rem' : '1rem', lineHeight: '1.6', color: '#000000', padding: isMobile ? '0 0.5rem' : '0' }}>
-            Desarrollamos la metodología <strong>OPT</strong> (Optimización, Procesos, Transformación), que convierte operaciones manuales complejas en sistemas automatizados escalables usando tecnología open-source especializada.
+            Trabajamos con <strong>OPT</strong>: metodología enfocada en <strong>Organización</strong> clara, <strong>Procesos</strong> mejorados y <strong>Tecnología</strong> accesible. Transformamos operaciones complejas en sistemas predecibles y escalables.
           </p>
           <p style={{ maxWidth: '900px', margin: '0 auto 1.2rem', fontSize: isMobile ? '0.75rem' : '1.1rem', lineHeight: '1.6', color: '#000000', padding: isMobile ? '0 0.5rem' : '0' }}>
-            Transformamos tecnología open-source en soluciones empresariales robustas, eliminando complejidad técnica para generar valor operacional inmediato. Empresas medianas que enfrentaban pérdidas por ineficiencia operativa ahora cuentan con procesos automatizados, IA especializada y dashboards de control real que optimizan productividad y reducen costos.
+            Nos especializamos en diagnosticar dónde se pierde tiempo, diseñar procesos más claros y automatizar lo repetitivo. Equipos que antes se abrumaban ahora tienen control real, datos accesibles y herramientas que funcionan para su contexto específico.
           </p>
           <p style={{ maxWidth: '900px', margin: '0 auto 2rem', fontSize: isMobile ? '0.8rem' : '1.1rem', fontWeight: '900', color: '#000000', lineHeight: '1.4' }}>
-            -40% tiempos muertos · +30% productividad operacional · ROI promedio 280% en 12 meses
+            Claridad operativa · Automatización práctica · Crecimiento sostenible
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: isMobile ? '1.25rem' : '2rem', maxWidth: isMobile ? '100%' : '1400px', margin: '0 auto', padding: isMobile ? '0 0.5rem' : '0' }}>

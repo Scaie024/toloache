@@ -1,171 +1,171 @@
-# scAIe Landing - Chat AI + Chatwoot Integration
+# scAIe - Landing Page + Chat IA
 
-Landing page minimalista con chat IA conectado a Chatwoot para consultora de soluciones open-source.
+Plataforma minimalista de consultoría con chat IA integrado a Chatwoot. Soluciones open-source para optimización de procesos en PyMEs.
 
-## Arquitectura
+## 🚀 Inicio Rápido
 
-```
-inicio.scaie.com.mx (tu proyecto React)
-       ↓ (Chatwoot API)
-chatwoot.scaie.com.mx (instancia Chatwoot)
-       ↓ (webhook)
-inicio.scaie.com.mx/chatwoot/webhook
-       ↓ (n8n automations)
-n8n workflows
-```
+### Requisitos
+- Node.js 18+
+- npm o yarn
 
-## Setup Local
+### Setup Local
 
-### 1. Instalar dependencias
 ```bash
+# Clonar
+git clone https://github.com/Scaie024/toloache.git
+cd toloache
+
+# Instalar dependencias
 npm install
+
+# Backend (puerto 3003)
+npm run start
+
+# En otra terminal: Dev server (puerto 3004, proxy a 3003)
+npm run dev
+
+# Acceder
+http://localhost:3003  # Producción
+http://localhost:3004  # Desarrollo
 ```
 
-### 2. Configurar variables de entorno
-Backend:
-```bash
-cp backend/.env.example backend/.env
-```
-Editar `backend/.env` y completar:
-```
-CHATWOOT_URL=https://chatwoot.scaie.com.mx
-CHATWOOT_TOKEN=TU_TOKEN
-ACCOUNT_ID=1
-INBOX_ID=1   # Ajusta al inbox real
-PORT=3001
-```
-Diagnóstico rápido (token válido / conexión):
-```bash
-curl http://localhost:3001/api/chatwoot/diagnostics
-```
-Esperado: `{ "ok": true, "inboxCount": N }`
-
-### 3. Ejecutar servidores (frontend + backend)
-Opción 1 (separado):
-```bash
-npm run server   # backend en 3001
-npm run dev      # frontend en 3000
-```
-Opción 2 (concurrente):
-```bash
-npm run dev:all
-```
-- Frontend (Vite): http://localhost:3000
-- Backend API local: http://localhost:3001/api
-- Dominio (tunnel activo): https://inicio.scaie.com.mx
-
-### 4. Exponer con Cloudflare Tunnel (en terminal separada)
-```bash
-cloudflared tunnel run --token eyJhIjoiYTFmNmQxMTdiMDJjZmU0YmU3Zjg0M2FiZTI0MDc1NmUiLCJ0IjoiOWNjMDg0ZDgtNjY2ZS00ZDY3LTk4OTEtYzJjYmY4OTcxNWI2IiwicyI6IlpqUmtZak0wT0RZdFlqQmlNaTAwWWpFekxUZ3lOVFV0TWpsbE1EaGxOR1UxWkdZNSJ9
-```
-
-Esto expone automáticamente el servidor en **inicio.scaie.com.mx**
-
-## Características
-
-✅ **Gate Modal**: Campo obligatorio de nombre para activar chat
-✅ **Chat Interface**: Burbujas, historial, scroll automático
-✅ **Integración Chatwoot (solo POST/GET)**: 
-       - POST contacto al activar gate
-       - POST conversación + primer mensaje (cuando inicia chat)
-       - POST mensajes subsecuentes
-       - GET mensajes (polling cada 10s para respuestas de agente)
-       - Webhook (POST desde Chatwoot) registrado para eventos entrantes
-✅ **Chips Interactivos**: Agendar, Costos, Diagnóstico, Casos
-✅ **Respuestas Templated**: Lógica chatbot con respuestas preprogramadas
-✅ **LocalStorage**: Persistencia de contacto y chat
-✅ **Design Minimalista**: 2 colores (#e4e2dd, #000000), Archivo font
-
-## Flujo de Datos
-
-1. **Usuario llega**: Ve title + subtitle + gate modal
-2. **Ingresa nombre**: Gate valida privacidad → POST a Chatwoot (crear contacto)
-3. **Activa chat**: Mensaje de bienvenida automático
-4. **Envía mensaje**: 
-   - POST a Chatwoot (crear conversación/mensaje)
-   - Respuesta bot preprogramada o espera webhook
-5. **Usa chips**: Generan respuestas templated automáticas
-
-## Estructura de Carpetas
-## Productos (navegación rápida)
-
-- Escalados(2): metodología OPT en 12 meses para estandarizar, automatizar y medir un proceso clave. Incluye AS‑IS/TO‑BE, RACI, SLA/SLO, arquitectura, SOPs, dashboards y capacitación. CTAs: Formulario de Descubrimiento, Agenda 15.
-- Agente+: agente conversacional con suite open‑source (Chatwoot + Twenty + n8n) auto‑hospedada en mini PC, expuesta con Cloudflare Tunnel. Precio único $15,000 MXN + IVA. CTA: Solicitar instalación.
-- Workshop: adopción operativa de IA (2–4h) con assessment previo, sesión personalizada y kit de implementación. CTA: Agendar.
-
+## 📁 Estructura
 
 ```
-src/
-├── components/        (Header, Footer, GateModal, ChatContainer, etc)
-├── pages/            (Home, Escalados, AgentePlus, Workshop, CasosUso)
-├── services/         (chatbotAPI, chatbotResponses)
-├── hooks/            (useChatState, useGateState)
-├── styles/           (globals, layout, components CSS)
-├── utils/            (constants, helpers)
-├── App.jsx           (router)
-└── index.jsx         (entry point)
+toloache/
+├── backend/
+│   ├── server-simple.js      # Express server (puerto 3003)
+│   └── .env.example          # Variables de entorno
+├── src/
+│   ├── pages/                # Páginas (Home, Escalados, etc)
+│   ├── components/           # Componentes React
+│   ├── hooks/                # Custom hooks (chat, gate)
+│   ├── services/             # API clients (Chatwoot)
+│   ├── styles/               # CSS
+│   └── utils/                # Helpers, constants
+├── public/                   # Assets estáticos
+├── index.html                # Entry point
+├── vite.config.js            # Configuración build
+└── package.json
 ```
 
-## API Chatwoot (proxy backend)
+## 🔧 Configuración
 
-Variables desde `backend/.env` (nunca en frontend): `CHATWOOT_URL`, `CHATWOOT_TOKEN`, `ACCOUNT_ID`, `INBOX_ID`.
+### Backend (.env)
+```env
+PORT=3003
+NODE_ENV=production
 
-Proxy endpoints locales:
+# Chatwoot
+VITE_CHATWOOT_URL=https://chatwoot.scaie.com.mx
+VITE_CHATWOOT_ACCOUNT_ID=1
+VITE_CHATWOOT_API_TOKEN=your_token_here
+
+# Webhook
+VITE_WEBHOOK_URL=https://inicio.scaie.com.mx/chatwoot/webhook
 ```
-POST /api/chatwoot/contacts               # crea/upsert contacto
-POST /api/chatwoot/conversations          # crea conversación (usa INBOX_ID)
-POST /api/chatwoot/messages               # envía mensaje
-GET  /api/chatwoot/conversations?contact_id=XX   # lista conversaciones
-GET  /api/chatwoot/conversations/:id/messages    # lista mensajes
-POST /api/chatwoot/webhook                # recibe eventos message.created
-GET  /api/chatwoot/diagnostics            # prueba token/inboxes
-```
 
-## Webhook
+## 🏗️ Arquitectura
 
-**URL sugerida**: `/api/chatwoot/webhook`
+### Frontend
+- **React 18** + Vite
+- Chat en tiempo real con polling
+- Integración Chatwoot (HTTP)
+- LocalStorage para persistencia
 
-El endpoint de webhook está implementado en `backend/server-simple.js` como `POST /api/chatwoot/webhook`.
+### Backend
+- **Express** (Node.js)
+- Proxy API a Chatwoot
+- Serving frontend estático
+- CORS + Helmet headers
 
-## Próximos Pasos
+### Base de Datos
+- **Chatwoot** (externa)
+- LocalStorage en cliente
 
-- [ ] Dashboard interno (autenticado) para ver conversaciones y métricas básicas.
-- [ ] Integración n8n (lead enrichment → CRM → alertas).
-- [ ] Testing unitario y E2E (contacto + conversación + polling).
-- [ ] SEO (meta tags, sitemap, structured data básico).
-- [ ] Instrumentación analítica (privacidad primero).
+## 💬 Chat
 
-## Build para Producción
+### Características
+- Gate modal (recolecta contacto)
+- Mensajes en tiempo real
+- Respuestas templated
+- Historial persistente
+- Chips interactivos
 
+### Flujo
+1. Usuario ingresa nombre (Gate Modal)
+2. Se crea contacto en Chatwoot
+3. Usuario envía mensaje
+4. Backend proxya a Chatwoot API
+5. Polling cada 2s busca respuestas
+6. UI actualiza automáticamente
+
+## 🚀 Deploy
+
+### Vercel (Frontend solo)
 ```bash
 npm run build
+# Subir /dist a Vercel
 ```
 
-Genera carpeta `dist/` lista para deploy. El backend (`backend/server-simple.js`) sirve `dist/` y `/api/*` en el puerto `3001`. Cloudflare Tunnel debe apuntar a ese puerto para exponer `https://inicio.scaie.com.mx`.
+### Backend (Railway/Render)
+- Subir código a repositorio
+- Conectar Railway/Render
+- Configurar variables de entorno
+- Deploy automático
 
-### Verificación rápida
-Local:
+### Cloudflare Tunnel (Local)
 ```bash
-bash verify.sh
+cloudflared tunnel run --token YOUR_TOKEN
 ```
-Dominio (usando tunnel):
+
+## 📊 Build
+
 ```bash
-BASE_URL=https://inicio.scaie.com.mx bash verify.sh
+# Desarrollo
+npm run dev
+
+# Producción
+npm run build
+
+# Preview build
+npm run preview
 ```
-Requiere `jq` instalado.
 
-### Referencia Operativa
-Consulta `RUNBOOK.md` para runbook completo (inicio, diagnóstico, despliegue).
+## 🧪 Testing
 
-## Tecnologías
+```bash
+# Verificar health
+curl http://localhost:3003/
 
-- **React 18 / Vite** - Frontend rápido
-- **React Router v6** - Navegación SPA
-- **Express** - Proxy seguro Chatwoot
-- **Chatwoot** - Conversaciones multicanal
-- **LocalStorage** - Persistencia ligera
-- **Polling 10s** - Actualización mensajes entrantes
+# Ver frontend
+curl http://localhost:3003/index.html
+```
 
----
+## 📝 API Endpoints
 
-Hecho con ❤️ para scAIe
+### Backend (`/api/`)
+
+| Endpoint | Método | Descripción |
+|----------|--------|-------------|
+| `/contacts` | POST | Crear contacto |
+| `/conversations/:id` | GET | Obtener conversación |
+| `/conversations/:id/messages` | GET/POST | Mensajes |
+| `/chatwoot/webhook` | POST | Webhook Chatwoot |
+
+## 🎯 Próximos Pasos
+
+- [ ] Integrar más canales (WhatsApp, Telegram)
+- [ ] Dashboard admin
+- [ ] Analytics
+- [ ] Personalización de temas
+
+## 📄 Licencia
+
+MIT
+
+## 👥 Contacto
+
+- Email: hola@scaie.com.mx
+- WhatsApp: +52 562 504 1732
+- Website: https://scaie.com.mx

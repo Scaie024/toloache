@@ -4,10 +4,15 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 3003,
+    port: 3004,
     host: '0.0.0.0',
     proxy: {
       '/api': {
+        target: 'http://localhost:3003',
+        changeOrigin: true,
+        rewrite: (path) => path,
+      },
+      '/chatwoot': {
         target: 'http://localhost:3003',
         changeOrigin: true,
         rewrite: (path) => path,

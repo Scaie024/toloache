@@ -6,14 +6,16 @@ class ChatwootAPI {
     const hasWindow = typeof window !== 'undefined' && window.location && window.location.hostname;
     const isDevelopment = hasWindow ? window.location.hostname === 'localhost' : true;
 
-    // Todo apunta a la misma URL
-    // En desarrollo: localhost:3003 (backend directo)
-    // En producción: dominio actual + /api
+    // TODO: Tanto en desarrollo como producción, todo apunta a /api
+    // En desarrollo (localhost): localhost:3004 hace proxy a localhost:3003/api
+    // En producción: túnel Cloudflare a localhost:3003 que sirve /api
     // En tests/SSR (sin window): asumir backend local
     if (!hasWindow || isDevelopment) {
-      this.baseURL = 'http://localhost:3003/api';
+      // En desarrollo: Vite hace proxy
+      this.baseURL = '/api';
     } else {
-      this.baseURL = `${window.location.protocol}//${window.location.host}/api`;
+      // En producción: ya está en el dominio correcto
+      this.baseURL = '/api';
     }
     
     // Mapa de AbortControllers para cancelar requests previos

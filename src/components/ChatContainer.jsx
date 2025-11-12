@@ -1,6 +1,17 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { SendIcon, LoadingDotsIcon } from './Icons.jsx';
 import '../styles/ChatContainer.css';
+
+// Componente memoizado para mensaje individual (evita re-renders innecesarios)
+const MessageItem = React.memo(({ msg, index }) => (
+  <div key={index} className={`message-group message-${msg.sender}`}>
+    <div className="message-bubble">
+      <p className="message-content">{msg.content}</p>
+    </div>
+  </div>
+));
+
+MessageItem.displayName = 'MessageItem';
 
 export default function ChatContainer({
   title,
@@ -10,19 +21,12 @@ export default function ChatContainer({
   loading,
   error,
   onSendMessage,
-  onChipClick,
+  _onChipClick,
   userName,
-  showPersistentChips = false,
+  _showPersistentChips = false,
 }) {
   const [input, setInput] = useState('');
-  const messagesEndRef = useRef(null);
   const messagesContainerRef = useRef(null);
-
-  useEffect(() => {
-    setTimeout(() => {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
-  }, [messages]);
 
   const handleSend = () => {
     if (input.trim()) {
@@ -78,11 +82,7 @@ export default function ChatContainer({
         ) : (
           <div className="messages-list">
             {messages.map((msg, i) => (
-              <div key={i} className={`message-group message-${msg.sender}`}>
-                <div className="message-bubble">
-                  <p className="message-content">{msg.content}</p>
-                </div>
-              </div>
+              <MessageItem key={`${msg.id || i}-${msg.timestamp || i}`} msg={msg} index={i} />
             ))}
             
             {loading && (
@@ -92,7 +92,6 @@ export default function ChatContainer({
                 </div>
               </div>
             )}
-            <div ref={messagesEndRef} />
           </div>
         )}
       </div>
