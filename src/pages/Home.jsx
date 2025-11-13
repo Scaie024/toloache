@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import Header from '../components/Header.jsx';
 import GateModal from '../components/GateModal.jsx';
 import ChatContainer from '../components/ChatContainer.jsx';
+import ChatLayout from '../components/ChatLayout.jsx';
 import LegalesModal from '../components/LegalesModal.jsx';
 import WhatsAppButton from '../components/WhatsAppButton.jsx';
 import { useSEO } from '../components/SEO.jsx';
@@ -79,7 +80,7 @@ export function Home() {
   const isMobile = window.innerWidth < 768;
 
   return (
-    <>
+    <ChatLayout>
       <Header onLogoClick={handleLogoClick} onLegalesClick={() => setLegalesOpen(true)} />
 
       <GateModal
@@ -96,121 +97,179 @@ export function Home() {
       />
 
       <main role="main" style={{ width: '100%', maxWidth: '100%', margin: '0 auto', background: '#e4e2dd', overflow: 'hidden' }}>
-        <h1 style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden' }}>scAIe - Consultoría Open-Source + IA para PyMEs</h1>
+        <h1 style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden' }}>scAIe - Soluciones IA y Open-Source para Empresas</h1>
 
-        {/* SECCIÓN TÍTULO */}
-        <section style={{ background: '#e4e2dd', padding: isMobile ? '1.5rem 1rem 1.2rem' : '4rem 2rem 3rem', textAlign: 'center', borderBottom: '1px solid #000000' }}>
-          <h2 style={{ fontSize: isMobile ? '1.6rem' : '2.8rem', fontWeight: '900', margin: '0 0 0.8rem', color: '#000000', lineHeight: '1.2', letterSpacing: '-0.5px' }}>Optimiza tu operación</h2>
-          <p style={{ fontSize: isMobile ? '0.85rem' : '1.1rem', color: '#000000', maxWidth: '900px', margin: '0 auto', lineHeight: '1.6' }}>
-            Conversemos sobre cómo mejorar tus procesos, reducir lo innecesario y automatizar lo que consume tiempo. Soluciones diseñadas para crecer sin complejidad.
+        {/* SECCIÓN INTRO: CONVERSA CON scAI */}
+        <section style={{ background: '#e4e2dd', padding: isMobile ? '2rem 1rem 1.5rem' : '3rem 2rem 2rem', borderBottom: '2px solid #000000', textAlign: 'center', position: 'relative' }}>
+          <h2 style={{ fontSize: isMobile ? '1.4rem' : '2.4rem', fontWeight: '900', margin: '0 0 0.5rem', color: '#000000', letterSpacing: '-0.5px' }}>Conversa con scAI</h2>
+          <p style={{ fontSize: isMobile ? '0.9rem' : '1.05rem', color: '#000000', maxWidth: '700px', margin: '0 auto', lineHeight: '1.6', fontWeight: '500' }}>
+            Nuestro agente inteligente está aquí para explicarte cualquier cosa de nuestro sitio, de nosotros y de cómo podemos ayudarte a escalar tu empresa.
           </p>
         </section>
 
-        {/* SECCIÓN PRINCIPAL: 20/80 LAYOUT */}
-        <section style={{ display: isMobile ? 'flex' : 'grid', gridTemplateColumns: isMobile ? undefined : '300px 1fr', flexDirection: isMobile ? 'column' : undefined, gap: isMobile ? '0.8rem' : '2rem', padding: isMobile ? '0.8rem' : '2rem', background: '#e4e2dd', minHeight: isMobile ? 'auto' : 'calc(100vh - 400px)' }}>
-          {!isMobile ? (
-            <aside style={{ background: '#e4e2dd', border: '1px solid #000000', borderRadius: '36px', padding: '2.5rem 1.5rem', height: 'fit-content', position: 'sticky', top: 'calc(var(--header-h, 70px) + 2rem)' }}>
-              <h3 style={{ fontSize: '1.75rem', fontWeight: '900', margin: '0 0 2rem', color: '#000000', textAlign: 'center' }}>CÓMO FUNCIONA</h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-                {[
-                  { num: 1, title: 'Te pediremos tu nombre para identificarte', desc: 'Nos interesa saber quién eres para personalizar nuestro servicio a tu realidad empresarial.' },
-                  { num: 2, title: 'Manda un mensaje con tu duda', desc: 'Escribe cualquier pregunta que tengas de nosotros, de nuestro sitio o de alguno de nuestros productos. Responderemos en tiempo real.' },
-                  { num: 3, title: 'Conversa, aprende y decide', desc: 'Interactúa con nuestro asistente IA. Entiende cómo funcionan nuestras soluciones y descubre cuál es la mejor para ti.' }
-                ].map(({num, title, desc}) => (
-                  <div key={num} style={{ display: 'flex', gap: '1rem' }}>
-                    <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: '#000000', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '1.5rem', flexShrink: 0 }}>{num}</div>
-                    <div>
-                      <p style={{ fontSize: '0.95rem', fontWeight: '900', margin: '0 0 0.5rem', color: '#000000' }}>{title}</p>
-                      <p style={{ fontSize: '0.85rem', margin: 0, color: '#333333', lineHeight: '1.4' }}>{desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </aside>
-          ) : (
-            <button onClick={() => setInstructionsOpen(!instructionsOpen)} style={{ padding: '0.65rem 1.25rem', background: '#000000', color: '#ffffff', border: 'none', borderRadius: '20px', fontWeight: '900', fontSize: '0.8rem', cursor: 'pointer', order: 1, alignSelf: 'flex-start', marginBottom: '0.5rem' }}>
-              {instructionsOpen ? '✕ Cerrar' : '☰ ¿Cómo funciona?'}
-            </button>
-          )}
-
-          <div style={{ display: 'flex', flexDirection: 'column', background: '#e4e2dd', border: '1px solid #000000', borderRadius: '36px', padding: isMobile ? '1.2rem' : '2rem', minHeight: isMobile ? '480px' : 'auto', order: isMobile ? 2 : 0 }}>
-            <div style={{ marginBottom: isMobile ? '0.8rem' : '1.5rem', display: 'flex', alignItems: 'flex-start', gap: isMobile ? '0.75rem' : '1rem' }}>
-              <div style={{ width: isMobile ? '40px' : '50px', height: isMobile ? '40px' : '50px', borderRadius: '50%', background: '#000000', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#e4e2dd', fontWeight: '900', fontSize: '0.7rem', flexShrink: 0 }}>scAI</div>
-              <p style={{ fontSize: isMobile ? '0.8rem' : '0.95rem', color: '#000000', margin: 0, lineHeight: '1.4' }}>
-                Buenos días. Soy scAI, tu asistente de optimización empresarial.<br />¿Cuál es tu desafío operativo hoy?
-              </p>
+        {/* SECCIÓN INSTRUCCIONES: CÓMO FUNCIONA */}
+        <section style={{ background: '#e4e2dd', padding: isMobile ? '1.5rem 1rem' : '2rem', borderBottom: '1px solid #000000' }}>
+          {!isMobile && (
+            <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem' }}>
+              {[
+                { num: 1, title: 'Comparte tu nombre', desc: 'Te pediremos tu información para personalizar la conversación a tu contexto.' },
+                { num: 2, title: 'Haz tus preguntas', desc: 'Pregunta sobre nuestros servicios, metodología o cómo podemos ayudarte a crecer.' },
+                { num: 3, title: 'Obtén respuestas', desc: 'scAI responderá en tiempo real con soluciones adaptadas a tu empresa.' }
+              ].map(({num, title, desc}) => (
+                <div key={num} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+                  <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: '#000000', color: '#e4e2dd', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '1.5rem', marginBottom: '1rem' }}>{num}</div>
+                  <h4 style={{ fontSize: '1rem', fontWeight: '900', margin: '0 0 0.5rem', color: '#000000' }}>{title}</h4>
+                  <p style={{ fontSize: '0.9rem', color: '#000000', margin: 0, lineHeight: '1.5' }}>{desc}</p>
+                </div>
+              ))}
             </div>
-            <ChatContainer title="scAIe" subtitle="Consultoría IA & Open-Source" messages={chat.messages} conversationId={chat.conversationId} loading={chat.loading} error={chat.error} onSendMessage={handleSendMessage} onChipClick={handleChipClick} userName={gate.name} showPersistentChips={true} />
+          )}
+          {isMobile && (
+            <>
+              <button onClick={() => setInstructionsOpen(!instructionsOpen)} style={{ padding: '0.7rem 1.25rem', background: '#000000', color: '#e4e2dd', border: 'none', borderRadius: '20px', fontWeight: '900', fontSize: '0.8rem', cursor: 'pointer', marginBottom: '1rem', width: '100%' }}>
+                {instructionsOpen ? '✕ Cerrar instrucciones' : '☰ Cómo funciona'}
+              </button>
+              {instructionsOpen && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                  {[
+                    { num: 1, title: 'Comparte tu nombre', desc: 'Te pediremos tu información para personalizar la conversación a tu contexto.' },
+                    { num: 2, title: 'Haz tus preguntas', desc: 'Pregunta sobre nuestros servicios, metodología o cómo podemos ayudarte a crecer.' },
+                    { num: 3, title: 'Obtén respuestas', desc: 'scAI responderá en tiempo real con soluciones adaptadas a tu empresa.' }
+                  ].map(({num, title, desc}) => (
+                    <div key={num} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
+                      <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#000000', color: '#e4e2dd', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '1.2rem', flexShrink: 0 }}>{num}</div>
+                      <div>
+                        <p style={{ fontSize: '0.9rem', fontWeight: '900', margin: '0 0 0.3rem', color: '#000000' }}>{title}</p>
+                        <p style={{ fontSize: '0.8rem', color: '#000000', margin: 0, lineHeight: '1.4' }}>{desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </section>
+
+        {/* SECCIÓN CHAT - FULL SCREEN */}
+        <section style={{ background: '#e4e2dd', padding: isMobile ? '1rem' : '2rem', minHeight: isMobile ? '500px' : 'calc(100vh - 400px)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', background: '#e4e2dd', border: '2px solid #000000', borderRadius: '20px', padding: isMobile ? '1.5rem' : '2.5rem', height: '100%', minHeight: isMobile ? '450px' : '600px', boxShadow: '0 8px 24px rgba(0,0,0,0.1)' }}>
+            <ChatContainer 
+              title="scAIe" 
+              subtitle="Soluciones IA & Open-Source" 
+              messages={chat.messages} 
+              conversationId={chat.conversationId} 
+              loading={chat.loading} 
+              error={chat.error} 
+              onSendMessage={handleSendMessage} 
+              onChipClick={handleChipClick} 
+              userName={gate.name} 
+              showPersistentChips={true} 
+            />
           </div>
         </section>
 
-        {isMobile && instructionsOpen && (
-          <section style={{ background: '#e4e2dd', padding: '1.5rem', borderTop: '1px solid #000000' }}>
-            <aside style={{ background: '#e4e2dd', border: '1px solid #000000', borderRadius: '36px', padding: '2rem 1.5rem' }}>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: '900', margin: '0 0 1.5rem', color: '#000000', textAlign: 'center' }}>CÓMO FUNCIONA</h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                {[
-                  { num: 1, title: 'Te pediremos tu nombre para identificarte', desc: 'Nos interesa saber quién eres para personalizar nuestro servicio a tu realidad empresarial.' },
-                  { num: 2, title: 'Manda un mensaje con tu duda', desc: 'Escribe cualquier pregunta que tengas de nosotros, de nuestro sitio o de alguno de nuestros productos. Responderemos en tiempo real.' },
-                  { num: 3, title: 'Conversa, aprende y decide', desc: 'Interactúa con nuestro asistente IA. Entiende cómo funcionan nuestras soluciones y descubre cuál es la mejor para ti.' }
-                ].map(({num, title, desc}) => (
-                  <div key={num} style={{ display: 'flex', gap: '1rem' }}>
-                    <div style={{ width: '45px', height: '45px', borderRadius: '50%', background: '#000000', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '1.2rem', flexShrink: 0 }}>{num}</div>
-                    <div>
-                      <p style={{ fontSize: '0.9rem', fontWeight: '900', margin: '0 0 0.3rem', color: '#000000' }}>{title}</p>
-                      <p style={{ fontSize: '0.8rem', margin: 0, color: '#333333', lineHeight: '1.3' }}>{desc}</p>
+        {/* SECCIÓN: SOBRE scAIe */}
+        <section style={{ background: '#e4e2dd', padding: isMobile ? '3rem 1rem' : '5rem 2rem', textAlign: 'center', borderTop: '2px solid #000000', borderBottom: '2px solid #000000' }}>
+          <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
+            <h2 style={{ fontSize: isMobile ? '1.8rem' : '3rem', fontWeight: '900', marginBottom: '1.5rem', color: '#000000', letterSpacing: '-1px' }}>SOBRE scAIe</h2>
+            
+            <div style={{ marginBottom: '2rem', textAlign: 'center' }}>
+              <p style={{ fontSize: isMobile ? '0.95rem' : '1.1rem', lineHeight: '1.8', color: '#000000', marginBottom: '1.5rem', fontWeight: '500' }}>
+                Somos una empresa especializada en <strong style={{ fontWeight: '900' }}>soluciones IA y Open-Source</strong> diseñadas para que las empresas escalen de forma inteligente y accesible.
+              </p>
+              <p style={{ fontSize: isMobile ? '0.9rem' : '1.05rem', lineHeight: '1.8', color: '#000000', marginBottom: '1.5rem' }}>
+                Nos comprometemos con la <strong style={{ fontWeight: '900' }}>democratización de la tecnología</strong>. Creemos que toda empresa, sin importar su tamaño, merece acceso a soluciones de clase mundial sin depender de proveedores multinacionales.
+              </p>
+              <p style={{ fontSize: isMobile ? '0.9rem' : '1.05rem', lineHeight: '1.8', color: '#000000' }}>
+                Trabajamos bajo la metodología <strong style={{ fontWeight: '900' }}>OPT</strong>: <strong style={{ fontWeight: '900' }}>Organización</strong> clara de procesos, <strong style={{ fontWeight: '900' }}>Procesos</strong> mejorados y documentados, y <strong style={{ fontWeight: '900' }}>Tecnología</strong> adaptada a tu contexto.
+              </p>
+            </div>
+
+            {/* PILARES OPT */}
+            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: isMobile ? '1.5rem' : '2rem', marginBottom: '0', padding: isMobile ? '0 0.5rem' : '0' }}>
+              {[
+                { letter: 'O', title: 'Organización', desc: 'Claridad en roles, responsabilidades y flujos de información. Equipos que saben exactamente qué hacen y por qué.' },
+                { letter: 'P', title: 'Procesos', desc: 'Workflows diseñados, documentados y optimizados. Reducimos retrabajos, aumentamos eficiencia y escalabilidad.' },
+                { letter: 'T', title: 'Tecnología', desc: 'Herramientas open-source, locales y controlables. Sin dependencias comerciales, con independencia tecnológica real.' }
+              ].map(({letter, title, desc}, idx) => (
+                <div key={idx} style={{ background: '#e4e2dd', border: '2px solid #000000', borderRadius: '16px', padding: isMobile ? '1.5rem 1.25rem' : '2rem 1.75rem', position: 'relative', overflow: 'hidden' }}>
+                  <svg style={{ position: 'absolute', top: '-20px', right: '-20px', width: '100px', height: '100px', opacity: '0.08', pointerEvents: 'none' }} viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#000000" strokeWidth="2" />
+                    <text x="50" y="60" fontSize="40" fontWeight="bold" textAnchor="middle" fill="#000000" opacity="0.3">{letter}</text>
+                  </svg>
+                  <div style={{ position: 'relative', zIndex: 1 }}>
+                    <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: '#000000', color: '#e4e2dd', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '2rem', margin: '0 auto 1rem' }}>
+                      {letter}
                     </div>
+                    <h3 style={{ fontSize: isMobile ? '1.05rem' : '1.2rem', fontWeight: '900', margin: '0 0 0.75rem', color: '#000000' }}>{title}</h3>
+                    <p style={{ fontSize: isMobile ? '0.8rem' : '0.9rem', color: '#000000', margin: 0, lineHeight: '1.6' }}>{desc}</p>
                   </div>
-                ))}
-              </div>
-            </aside>
-          </section>
-        )}
-
-        {/* SECCIÓN: SOBRE scAIe + 3 TARJETAS */}
-        <section style={{ background: '#e4e2dd', padding: isMobile ? '2rem 1rem' : '10rem 2rem', textAlign: 'center', overflow: 'hidden' }}>
-          <h2 style={{ fontSize: isMobile ? '1.6rem' : '3rem', fontWeight: '900', marginBottom: '0.4rem', color: '#000000', fontFamily: "'Archivo Black', 'Archivo', sans-serif", lineHeight: '1.1' }}>SOBRE scAIe</h2>
-          <p style={{ maxWidth: '900px', margin: '0 auto 1.5rem', fontSize: isMobile ? '0.8rem' : '1rem', lineHeight: '1.6', color: '#000000', padding: isMobile ? '0 0.5rem' : '0' }}>
-            Trabajamos con <strong>OPT</strong>: metodología enfocada en <strong>Organización</strong> clara, <strong>Procesos</strong> mejorados y <strong>Tecnología</strong> accesible. Transformamos operaciones complejas en sistemas predecibles y escalables.
-          </p>
-          <p style={{ maxWidth: '900px', margin: '0 auto 1.2rem', fontSize: isMobile ? '0.75rem' : '1.1rem', lineHeight: '1.6', color: '#000000', padding: isMobile ? '0 0.5rem' : '0' }}>
-            Nos especializamos en diagnosticar dónde se pierde tiempo, diseñar procesos más claros y automatizar lo repetitivo. Equipos que antes se abrumaban ahora tienen control real, datos accesibles y herramientas que funcionan para su contexto específico.
-          </p>
-          <p style={{ maxWidth: '900px', margin: '0 auto 2rem', fontSize: isMobile ? '0.8rem' : '1.1rem', fontWeight: '900', color: '#000000', lineHeight: '1.4' }}>
-            Claridad operativa · Automatización práctica · Crecimiento sostenible
-          </p>
-
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: isMobile ? '1.25rem' : '2rem', maxWidth: isMobile ? '100%' : '1400px', margin: '0 auto', padding: isMobile ? '0 0.5rem' : '0' }}>
-            <div style={{ background: '#ffffff', border: '2px solid #000000', borderRadius: '44px', padding: isMobile ? '1.25rem 1rem' : '2.5rem 2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left', overflow: 'hidden' }}>
-              <div>
-                <h3 style={{ fontSize: isMobile ? '1.05rem' : '1.4rem', fontWeight: '900', margin: '0 0 0.6rem', color: '#000000', fontFamily: "'Archivo Black', 'Archivo', sans-serif" }}>Escalados(2)</h3>
-                <p style={{ fontSize: isMobile ? '0.75rem' : '0.95rem', margin: '0 0 0.5rem', color: '#000000', lineHeight: '1.5', fontWeight: '700' }}>Rediseño integral de procesos críticos en 12 meses</p>
-                <p style={{ fontSize: isMobile ? '0.7rem' : '0.9rem', margin: '0 0 0.6rem', color: '#333333', lineHeight: '1.4' }}>Identificamos ineficiencias, automatizamos workflows y escalamos operaciones con tecnología open-source robusta. Procesos complejos se vuelven simples, medibles y rentables.</p>
-                <p style={{ fontSize: isMobile ? '0.65rem' : '0.85rem', fontWeight: '700', margin: '0 0 0.3rem', color: '#666666' }}>IDEAL PARA: Empresas medianas con operaciones confusas</p>
-                <p style={{ fontSize: isMobile ? '0.75rem' : '0.95rem', fontWeight: '900', margin: 0, color: '#000000' }}>-40% retrabajos · +30% eficiencia · ROI &gt;250%</p>
-              </div>
-              <a href={`https://wa.me/525625041732?text=${encodeURIComponent('Requiero información sobre Escalados(2) para optimizar mi proceso de ___')}`} target="_blank" rel="noopener noreferrer" style={{ padding: isMobile ? '0.8rem 1.25rem' : '0.9rem 1.5rem', background: '#000000', color: '#e4e2dd', border: 'none', borderRadius: '20px', fontWeight: '900', fontSize: isMobile ? '0.8rem' : '0.9rem', cursor: 'pointer', textDecoration: 'none', textAlign: 'center', transition: 'all 0.3s ease', marginTop: isMobile ? '0.75rem' : '1rem' }} onMouseEnter={(e) => { e.target.style.background = '#25D366'; e.target.style.color = '#000000'; }} onMouseLeave={(e) => { e.target.style.background = '#000000'; e.target.style.color = '#e4e2dd'; }}>Solicitar información sobre Escalados(2)</a>
+                </div>
+              ))}
             </div>
-            <div style={{ background: '#ffffff', border: '2px solid #000000', borderRadius: '44px', padding: isMobile ? '1.5rem 1.25rem' : '2.5rem 2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left' }}>
-              <div>
-                <h3 style={{ fontSize: isMobile ? '1.15rem' : '1.4rem', fontWeight: '900', margin: '0 0 0.75rem', color: '#000000', fontFamily: "'Archivo Black', 'Archivo', sans-serif" }}>Agente+</h3>
-                <p style={{ fontSize: isMobile ? '0.85rem' : '0.95rem', margin: '0 0 0.6rem', color: '#000000', lineHeight: '1.5', fontWeight: '700' }}>Asistencia inteligente disponible 24/7 en infraestructura local</p>
-                <p style={{ fontSize: isMobile ? '0.8rem' : '0.9rem', margin: '0 0 0.8rem', color: '#333333', lineHeight: '1.4' }}>Responde consultas operativas, procesa información y libera a tu equipo de tareas repetitivas. IA que trabaja como un empleado más, sin costos de suscripción recurrentes.</p>
-                <p style={{ fontSize: isMobile ? '0.75rem' : '0.85rem', fontWeight: '700', margin: '0 0 0.4rem', color: '#666666' }}>IDEAL PARA: Mejorar atención y automatizar consultas</p>
-                <p style={{ fontSize: isMobile ? '0.85rem' : '0.95rem', fontWeight: '900', margin: 0, color: '#000000' }}>+29% conversión · -62% tiempo administrativo</p>
+          </div>
+        </section>
+
+        {/* SECCIÓN: FICHAS DE PRODUCTOS */}
+        <section style={{ background: '#e4e2dd', padding: isMobile ? '3rem 1rem' : '4rem 2rem', textAlign: 'center' }}>
+          <h2 style={{ fontSize: isMobile ? '1.8rem' : '2.8rem', fontWeight: '900', marginBottom: '0.5rem', color: '#000000', letterSpacing: '-0.5px' }}>NUESTROS PRODUCTOS</h2>
+          <p style={{ fontSize: isMobile ? '0.9rem' : '1rem', color: '#000000', maxWidth: '700px', margin: '0 auto 3rem', lineHeight: '1.6' }}>
+            Soluciones específicas para cada etapa de crecimiento de tu empresa
+          </p>
+
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: isMobile ? '1.5rem' : '2rem', maxWidth: '1400px', margin: '0 auto', padding: isMobile ? '0 0.5rem' : '0' }}>
+            {/* TARJETA 1: ESCALADOS */}
+            <div style={{ background: '#e4e2dd', border: '3px solid #000000', borderRadius: '20px', padding: isMobile ? '1.5rem' : '2.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left', overflow: 'hidden', position: 'relative', transition: 'all 0.3s ease' }} onMouseEnter={(e) => { e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.15)'; e.currentTarget.style.transform = 'translateY(-4px)'; }} onMouseLeave={(e) => { e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.transform = 'translateY(0)'; }}>
+              <svg style={{ position: 'absolute', top: '-30px', right: '-30px', width: '140px', height: '140px', opacity: '0.1', pointerEvents: 'none' }} viewBox="0 0 100 100">
+                <line x1="0" y1="0" x2="100" y2="100" stroke="#000000" strokeWidth="2" />
+                <line x1="100" y1="0" x2="0" y2="100" stroke="#000000" strokeWidth="2" />
+                <line x1="50" y1="0" x2="50" y2="100" stroke="#000000" strokeWidth="1.5" />
+                <line x1="0" y1="50" x2="100" y2="50" stroke="#000000" strokeWidth="1.5" />
+              </svg>
+              <div style={{ position: 'relative', zIndex: 1 }}>
+                <h3 style={{ fontSize: isMobile ? '1.1rem' : '1.3rem', fontWeight: '900', margin: '0 0 0.5rem', color: '#000000' }}>Escalados(2)</h3>
+                <p style={{ fontSize: isMobile ? '0.8rem' : '0.9rem', margin: '0 0 0.5rem', color: '#000000', fontWeight: '700', lineHeight: '1.5' }}>Rediseño integral de procesos críticos</p>
+                <p style={{ fontSize: isMobile ? '0.75rem' : '0.85rem', margin: '0 0 1rem', color: '#000000', lineHeight: '1.5' }}>Diagnosticamos ineficiencias, diseñamos workflows optimizados y automatizamos con tecnología open-source. Procesos que funcionen, equipos más productivos, resultados medibles.</p>
+                <div style={{ fontSize: isMobile ? '0.7rem' : '0.8rem', fontWeight: '700', color: '#000000', marginBottom: '0.5rem' }}>-40% retrabajos</div>
+                <div style={{ fontSize: isMobile ? '0.7rem' : '0.8rem', fontWeight: '700', color: '#000000', marginBottom: '0.5rem' }}>+30% eficiencia</div>
+                <div style={{ fontSize: isMobile ? '0.7rem' : '0.8rem', fontWeight: '700', color: '#000000' }}>ROI &gt;250% en 12 meses</div>
               </div>
-              <a href={`https://wa.me/525625041732?text=${encodeURIComponent('Necesito conocer cómo Agente+ puede reducir nuestra carga de atención al cliente')}`} target="_blank" rel="noopener noreferrer" style={{ padding: isMobile ? '0.8rem 1.25rem' : '0.9rem 1.5rem', background: '#000000', color: '#e4e2dd', border: 'none', borderRadius: '20px', fontWeight: '900', fontSize: isMobile ? '0.8rem' : '0.9rem', cursor: 'pointer', textDecoration: 'none', textAlign: 'center', transition: 'all 0.3s ease', marginTop: isMobile ? '0.75rem' : '1rem' }} onMouseEnter={(e) => { e.target.style.background = '#25D366'; e.target.style.color = '#000000'; }} onMouseLeave={(e) => { e.target.style.background = '#000000'; e.target.style.color = '#e4e2dd'; }}>Solicitar información sobre Agente+</a>
+              <a href={`https://wa.me/525625041732?text=${encodeURIComponent('Requiero información sobre Escalados(2) para optimizar mi proceso de ___')}`} target="_blank" rel="noopener noreferrer" style={{ padding: isMobile ? '0.7rem 1.2rem' : '0.8rem 1.4rem', background: '#000000', color: '#e4e2dd', border: 'none', borderRadius: '14px', fontWeight: '900', fontSize: isMobile ? '0.75rem' : '0.8rem', cursor: 'pointer', textDecoration: 'none', textAlign: 'center', transition: 'all 0.3s ease', marginTop: isMobile ? '1rem' : '1.5rem', position: 'relative', zIndex: 1 }} onMouseEnter={(e) => { e.target.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)'; }} onMouseLeave={(e) => { e.target.style.boxShadow = 'none'; }}>Conocer más</a>
             </div>
 
-            <div style={{ background: '#ffffff', border: '2px solid #000000', borderRadius: '44px', padding: isMobile ? '1.5rem 1.25rem' : '2.5rem 2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left' }}>
-              <div>
-                <h3 style={{ fontSize: isMobile ? '1.15rem' : '1.4rem', fontWeight: '900', margin: '0 0 0.75rem', color: '#000000', fontFamily: "'Archivo Black', 'Archivo', sans-serif" }}>Workshop</h3>
-                <p style={{ fontSize: isMobile ? '0.85rem' : '0.95rem', margin: '0 0 0.6rem', color: '#000000', lineHeight: '1.5', fontWeight: '700' }}>Capacitación práctica de 2-4 horas + herramientas permanentes</p>
-                <p style={{ fontSize: isMobile ? '0.8rem' : '0.9rem', margin: '0 0 0.8rem', color: '#333333', lineHeight: '1.4' }}>Tu equipo aprende a usar tecnología open-source especializada y gana autonomía operativa inmediata. Metodología OPT aplicada por el personal, resultados desde el primer día.</p>
-                <p style={{ fontSize: isMobile ? '0.75rem' : '0.85rem', fontWeight: '700', margin: '0 0 0.4rem', color: '#666666' }}>IDEAL PARA: Empoderar tu equipo técnico</p>
-                <p style={{ fontSize: isMobile ? '0.85rem' : '0.95rem', fontWeight: '900', margin: 0, color: '#000000' }}>+25% eficiencia inmediata</p>
+            {/* TARJETA 2: AGENTE+ */}
+            <div style={{ background: '#e4e2dd', border: '3px solid #000000', borderRadius: '20px', padding: isMobile ? '1.5rem' : '2.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left', overflow: 'hidden', position: 'relative', transition: 'all 0.3s ease' }} onMouseEnter={(e) => { e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.15)'; e.currentTarget.style.transform = 'translateY(-4px)'; }} onMouseLeave={(e) => { e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.transform = 'translateY(0)'; }}>
+              <svg style={{ position: 'absolute', top: '-40px', right: '-40px', width: '160px', height: '160px', opacity: '0.1', pointerEvents: 'none' }} viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#000000" strokeWidth="2" />
+                <circle cx="50" cy="50" r="25" fill="none" stroke="#000000" strokeWidth="1.5" />
+                <circle cx="50" cy="50" r="10" fill="none" stroke="#000000" strokeWidth="1" />
+              </svg>
+              <div style={{ position: 'relative', zIndex: 1 }}>
+                <h3 style={{ fontSize: isMobile ? '1.1rem' : '1.3rem', fontWeight: '900', margin: '0 0 0.5rem', color: '#000000' }}>Agente+</h3>
+                <p style={{ fontSize: isMobile ? '0.8rem' : '0.9rem', margin: '0 0 0.5rem', color: '#000000', fontWeight: '700', lineHeight: '1.5' }}>IA conversacional 24/7 en tu infraestructura</p>
+                <p style={{ fontSize: isMobile ? '0.75rem' : '0.85rem', margin: '0 0 1rem', color: '#000000', lineHeight: '1.5' }}>Responde consultas, automatiza tareas repetitivas, libera tu equipo. IA que funciona como empleado más, controlado completamente por ti, sin suscripciones externas.</p>
+                <div style={{ fontSize: isMobile ? '0.7rem' : '0.8rem', fontWeight: '700', color: '#000000', marginBottom: '0.5rem' }}>+29% conversión</div>
+                <div style={{ fontSize: isMobile ? '0.7rem' : '0.8rem', fontWeight: '700', color: '#000000', marginBottom: '0.5rem' }}>-62% tiempo administrativo</div>
+                <div style={{ fontSize: isMobile ? '0.7rem' : '0.8rem', fontWeight: '700', color: '#000000' }}>ROI 280%</div>
               </div>
-              <a href={`https://wa.me/525625041732?text=${encodeURIComponent('Quiero agendar un Workshop de capacitación para mi equipo de ___')}`} target="_blank" rel="noopener noreferrer" style={{ padding: isMobile ? '0.8rem 1.25rem' : '0.9rem 1.5rem', background: '#000000', color: '#e4e2dd', border: 'none', borderRadius: '20px', fontWeight: '900', fontSize: isMobile ? '0.8rem' : '0.9rem', cursor: 'pointer', textDecoration: 'none', textAlign: 'center', transition: 'all 0.3s ease', marginTop: isMobile ? '0.75rem' : '1rem' }} onMouseEnter={(e) => { e.target.style.background = '#25D366'; e.target.style.color = '#000000'; }} onMouseLeave={(e) => { e.target.style.background = '#000000'; e.target.style.color = '#e4e2dd'; }}>Agendar Workshop</a>
+              <a href={`https://wa.me/525625041732?text=${encodeURIComponent('Necesito conocer cómo Agente+ puede ayudarme con ___')}`} target="_blank" rel="noopener noreferrer" style={{ padding: isMobile ? '0.7rem 1.2rem' : '0.8rem 1.4rem', background: '#000000', color: '#e4e2dd', border: 'none', borderRadius: '14px', fontWeight: '900', fontSize: isMobile ? '0.75rem' : '0.8rem', cursor: 'pointer', textDecoration: 'none', textAlign: 'center', transition: 'all 0.3s ease', marginTop: isMobile ? '1rem' : '1.5rem', position: 'relative', zIndex: 1 }} onMouseEnter={(e) => { e.target.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)'; }} onMouseLeave={(e) => { e.target.style.boxShadow = 'none'; }}>Solicitar instalación</a>
+            </div>
+
+            {/* TARJETA 3: WORKSHOP */}
+            <div style={{ background: '#e4e2dd', border: '3px solid #000000', borderRadius: '20px', padding: isMobile ? '1.5rem' : '2.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left', overflow: 'hidden', position: 'relative', transition: 'all 0.3s ease' }} onMouseEnter={(e) => { e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.15)'; e.currentTarget.style.transform = 'translateY(-4px)'; }} onMouseLeave={(e) => { e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.transform = 'translateY(0)'; }}>
+              <svg style={{ position: 'absolute', bottom: '-40px', left: '-40px', width: '160px', height: '160px', opacity: '0.1', pointerEvents: 'none' }} viewBox="0 0 100 100">
+                <path d="M10,50 Q30,20 50,10 Q70,20 90,50 Q70,80 50,90 Q30,80 10,50" fill="none" stroke="#000000" strokeWidth="2" />
+                <path d="M30,50 Q45,35 50,30 Q55,35 70,50" fill="none" stroke="#000000" strokeWidth="1.5" />
+              </svg>
+              <div style={{ position: 'relative', zIndex: 1 }}>
+                <h3 style={{ fontSize: isMobile ? '1.1rem' : '1.3rem', fontWeight: '900', margin: '0 0 0.5rem', color: '#000000' }}>Workshop</h3>
+                <p style={{ fontSize: isMobile ? '0.8rem' : '0.9rem', margin: '0 0 0.5rem', color: '#000000', fontWeight: '700', lineHeight: '1.5' }}>Capacitación práctica 2-4 horas</p>
+                <p style={{ fontSize: isMobile ? '0.75rem' : '0.85rem', margin: '0 0 1rem', color: '#000000', lineHeight: '1.5' }}>Tu equipo aprende, gana autonomía operativa inmediata, implementa desde el primer día. Metodología OPT aplicada en vivo, herramientas que toman control real.</p>
+                <div style={{ fontSize: isMobile ? '0.7rem' : '0.8rem', fontWeight: '700', color: '#000000', marginBottom: '0.5rem' }}>+25% eficiencia inmediata</div>
+                <div style={{ fontSize: isMobile ? '0.7rem' : '0.8rem', fontWeight: '700', color: '#000000', marginBottom: '0.5rem' }}>Implementación el mismo día</div>
+                <div style={{ fontSize: isMobile ? '0.7rem' : '0.8rem', fontWeight: '700', color: '#000000' }}>ROI 200%</div>
+              </div>
+              <a href={`https://wa.me/525625041732?text=${encodeURIComponent('Quiero agendar un Workshop para mi equipo de ___')}`} target="_blank" rel="noopener noreferrer" style={{ padding: isMobile ? '0.7rem 1.2rem' : '0.8rem 1.4rem', background: '#000000', color: '#e4e2dd', border: 'none', borderRadius: '14px', fontWeight: '900', fontSize: isMobile ? '0.75rem' : '0.8rem', cursor: 'pointer', textDecoration: 'none', textAlign: 'center', transition: 'all 0.3s ease', marginTop: isMobile ? '1rem' : '1.5rem', position: 'relative', zIndex: 1 }} onMouseEnter={(e) => { e.target.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)'; }} onMouseLeave={(e) => { e.target.style.boxShadow = 'none'; }}>Agendar sesión</a>
             </div>
           </div>
         </section>
@@ -218,7 +277,7 @@ export function Home() {
 
       <WhatsAppButton />
       <LegalesModal isOpen={legalesOpen} onClose={() => setLegalesOpen(false)} />
-    </>
+    </ChatLayout>
   );
 }
 

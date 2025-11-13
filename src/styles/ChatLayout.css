@@ -1,0 +1,217 @@
+/* ========================================
+   CHAT LAYOUT - Main Structure
+   ======================================== */
+
+.chat-layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background: #000000;
+  overflow: hidden;
+}
+
+/* ========================================
+   CHAT LAYOUT MAIN (Right side)
+   ======================================== */
+
+.chat-layout-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  background: #000000;
+}
+
+/* ========================================
+   CHAT LAYOUT HEADER
+   ======================================== */
+
+.chat-layout-header {
+  height: 60px;
+  border-bottom: 2px solid #e4e2dd;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  gap: 1rem;
+}
+
+.chat-layout-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e4e2dd;
+  flex: 1;
+  text-align: center;
+}
+
+.chat-layout-spacer {
+  width: 44px; /* Espacio para balancear el hamburger */
+}
+
+/* ========================================
+   HAMBURGER BUTTON (Mobile)
+   ======================================== */
+
+.hamburger-btn {
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.hamburger-btn:hover {
+  transform: scale(1.1);
+}
+
+.hamburger-btn span {
+  width: 24px;
+  height: 2px;
+  background: #e4e2dd;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger-btn:active span {
+  background: #ffffff;
+}
+
+/* Hide on desktop */
+@media (min-width: 768px) {
+  .hamburger-btn {
+    display: none;
+  }
+}
+
+/* ========================================
+   CHAT LAYOUT CONTENT
+   ======================================== */
+
+.chat-layout-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  background: #000000;
+}
+
+/* ========================================
+   RESPONSIVE - Mobile
+   ======================================== */
+
+@media (max-width: 767px) {
+  .chat-layout {
+    flex-direction: column;
+  }
+
+  .chat-layout-header {
+    height: 50px;
+    padding: 0 0.75rem;
+  }
+
+  .chat-layout-title {
+    font-size: 0.95rem;
+  }
+
+  .chat-layout-spacer {
+    width: 44px;
+  }
+}
+
+/* ========================================
+   RESPONSIVE - Tablet
+   ======================================== */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .chat-layout {
+    flex-direction: row;
+  }
+
+  .chat-layout-header {
+    height: 60px;
+  }
+}
+
+/* ========================================
+   RESPONSIVE - Desktop
+   ======================================== */
+
+@media (min-width: 1025px) {
+  .chat-layout {
+    flex-direction: row;
+  }
+
+  .chat-layout-main {
+    width: calc(100% - 260px);
+  }
+
+  .chat-layout-header {
+    height: 60px;
+  }
+
+  .chat-layout-title {
+    font-size: 1.2rem;
+  }
+}
+
+/* ========================================
+   SCROLLBAR MAIN
+   ======================================== */
+
+.chat-layout-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-layout-content::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+.chat-layout-content::-webkit-scrollbar-thumb {
+  background: #444444;
+  border-radius: 4px;
+}
+
+.chat-layout-content::-webkit-scrollbar-thumb:hover {
+  background: #666666;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes slideInSidebar {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.chat-layout {
+  animation: fadeIn 0.3s ease;
+}
+
+.sidebar.open {
+  animation: slideInSidebar 0.3s ease;
+}
